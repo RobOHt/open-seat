@@ -1,0 +1,4 @@
+fixed online: 30 games, 12022 moves, same move 12022/12022, largest logit gap 5.7e-05, value gap 5.0e-06, differing logit margins []
+released online: 30 games, 12909 moves, same move 12909/12909, largest logit gap 5.3e-05, value gap 2.4e-06, differing logit margins []
+released none: 30 games, 14457 moves, same move 14457/14457, largest logit gap 5.2e-05, value gap 4.8e-06, differing logit margins []
+fixed none: 30 games, 14430 moves, same move 14430/14430, largest logit gap 6.3e-05, value gap 3.9e-06, differing logit margins []

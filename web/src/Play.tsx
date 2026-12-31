@@ -23,7 +23,7 @@ export function Cards({ n, onPick, chosen }: { n: number[]; onPick?: (r: number)
 
 export function Players({ v, faceUp }: { v: View; faceUp?: boolean }) {
   return (
-    <ul className="players">
+    <ul className={faceUp ? 'players face-up' : 'players'}>
       {v.players.map((p, i) => (
         <li key={i} className={v.actor === i && !v.over ? 'now' : ''}>
           <span className="who"><i style={{ background: SEATS[i]!.fill, borderColor: SEATS[i]!.edge }} />{faceUp && i === 0 ? 'The chair' : NAMES[i]}</span>
@@ -80,7 +80,7 @@ export function Play() {
     : v.flag === FLAG.robber ? 'Move the robber. Tap a hex.'
     : v.flag === FLAG.steal ? 'Whom do you steal from?'
     : v.flag === FLAG.freeRoad ? `Place ${v.freeRoads === 1 ? 'one more free road' : 'two free roads'}.`
-    : v.flag === FLAG.trade ? (v.offer!.from === 0 ? 'Someone said yes. Pick a partner.' : `${NAMES[v.offer!.from]} offers you a trade.`)
+    : v.flag === FLAG.trade ? (v.offer!.from === 0 ? 'Someone said yes. Pick a partner.' : `${NAMES[v.offer!.from]} offers you a trade${legal!.size === 1 ? ', but you lack the cards' : ''}.`)
     : v.dice === 0 ? 'Your turn. Roll the dice.' : mode === 'road' || mode === 'settle' || mode === 'city' ? 'Tap a yellow spot on the board.' : `You rolled ${v.dice}. Build, trade, or end your turn.`
 
   return (
@@ -141,7 +141,7 @@ export function Play() {
           {mine && mode === 'monopoly' && <div className="panel"><p>Take every card of one kind from the others.</p><div className="pairs">{range(A.monopoly, 5).map((r) => <button key={r} onClick={() => g.act(A.monopoly + r)}><MarkIcon r={r} size={20} />{RES[r]}</button>)}</div></div>}
 
           {over && <End g={g} />}
-          {mine && legal!.size > 1 && (hint && g.game.asked ? <div className="hint"><p>In your chair Good Settler would <b>{verb(short(v, g.game.asked.action))}</b>. It gives you a {Math.round(chance(g.game.asked.value) * 100)}% chance of winning.</p>
+          {mine && legal!.size > 1 && (hint && g.game.asked ? <div className="hint"><p>In your chair Good Settler would <b>{verb(short(v, g.game.asked.action))}</b>. It gives you {percent(chance(g.game.asked.value))} chance of winning.</p>
               <ul>{g.game.asked.top.slice(0, 3).map((t) => <li key={t.action}><span className="bar" style={{ width: `${Math.max(2, t.p * 100)}%` }} /><span>{short(v, t.action)}</span><b>{Math.round(t.p * 100)}%</b></li>)}</ul></div>
             : <button className="link" disabled={!g.game.asked} onClick={() => { setHint(true); g.hinted() }}>What would Good Settler do here?</button>)}
 
@@ -153,7 +153,8 @@ export function Play() {
     </section>
   )
 }
-const verb = (s: string) => (/^(settlement|city) at/.test(s) ? `build a ${s}` : s === 'a road' ? 'build a road' : s.startsWith('robber') ? `move the ${s}` : s.startsWith('monopoly') || s.startsWith('year') ? `play ${s}` : s)
+const percent = (p: number) => (p < 0.01 ? 'less than a 1%' : `${[8, 11, 18].includes(Math.round(p * 100)) || (p >= 0.795 && p < 0.895) ? 'an' : 'a'} ${Math.round(p * 100)}%`)
+const verb = (s: string) => (/^(settlement at|city at|road )/.test(s) ? `build a ${s}` : s.startsWith('robber') ? `move the ${s}` : s.startsWith('monopoly') || s.startsWith('year') ? `play ${s}` : s)
 
 function End({ g }: { g: ReturnType<typeof useGame> }) {
   const [state, setState] = useState<'idle' | 'busy' | { text: string; id?: string }>('idle')

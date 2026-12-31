@@ -6,8 +6,8 @@ import { A, view, type View } from '../../lib/view.ts'
 import { Board } from './Board.tsx'
 
 const COLOR = ['Red', 'Blue', 'White', 'Plum']
-interface Case { kind: 'through' | 'tie' | 'order'; seed: string; moves: string; action: number; /** Road lengths and title if every road counted. */ any?: number[]; anyTitle?: number }
-interface Counts { games: number; moves: number; offered: number; built: number; title: number; order: number; randomGames: number; randomTies: number }
+interface Case { kind: 'through' | 'short' | 'tie' | 'order'; seed: string; moves: string; action: number; /** Road lengths and title if every road counted. */ any?: number[]; anyTitle?: number }
+interface Counts { games: number; moves: number; offered: number; built: number; short: number; order: number; randomGames: number; randomTies: number }
 interface Result { c: Case; v: View; after: View; seat: number; released: Answer; fixed: Answer }
 interface Answer { legal: boolean; roads: number[]; title: number }
 
@@ -37,6 +37,11 @@ const TEXT = {
     rule: "Question 40 of the publisher's FAQ asks if a road can go through another player's settlement. The answer is no, because a new road has to connect to your own road, settlement or city.",
     why: 'The released engine remembers every intersection a player has reached, and keeps it when an opponent settles there later. The dashed line is the road in question. Good Settler built it.',
   },
+  short: {
+    title: 'A road between two opponents is one short',
+    rule: 'A comment in the engine says that a road ending at an opponent counts if it was there first. When that is true at both ends, the last piece still gets lost.',
+    why: 'This changed who held the longest road in two of the games. In this one Red takes the title from Plum with the move shown and wins two moves later. The two roads are equally long, so Plum should have kept it.',
+  },
   tie: {
     title: 'After a cut, a tie still has a winner',
     rule: 'Question 28 is about a longest road that gets cut. If more than one player has the longest road after that, none of them receives the card.',
@@ -55,13 +60,13 @@ export function Roads() {
   const n = r?.counts, agree = r?.agree
   return (
     <section className="page wide">
-      <h1>Two road rules in the released engine</h1>
-      <p>I read the engine's source before building on it. Two rules about roads differ from the game and are not on the list of differences in its documentation. Both engines run on this page, the released one and the one with my patch, and they get the same bytes.</p>
-      {n && <p>Both are rare. In {num(n.games)} games of the released model against itself, a road through an opponent was on offer in {n.offered} games and it built one in {n.built}. The tie {n.title ? `came up in ${n.title}` : 'never came up there'}. It took {num(n.randomGames)} games of random moves to see it {n.randomTies} times.</p>}
+      <h1>Where the released engine gets roads wrong</h1>
+      <p>I read the engine's source before building on it. Three things about roads are off, and its documentation does not list them. Both engines run on this page, the released one and the one with my patch, and they get the same bytes.</p>
+      {n && <p>All three are rare. In {num(n.games)} games of the released model against itself, a road through an opponent was on offer in {n.offered} games and it built one in {n.built}. A road counted short moved the title in {n.short}. The tie never came up there. It took {num(n.randomGames)} games of random moves to see it {n.randomTies} times.</p>}
       {trouble && <p className="trouble">{trouble}</p>}
       {r?.results.filter((x) => x.c.kind !== 'order').map((x) => <CaseView key={x.c.kind} x={x} />)}
       <h2>The patch</h2>
-      <p>It changes one source file, adds six tests to their suite and updates the page on rules. Three of the six fail on the released engine. One of them covers a smaller slip, where a road that was first at both of its ends was counted one short. The stored hashes in the engine test had to be made again, because they hold the old behaviour. The rest of the suite passes as before.</p>
+      <p>It changes one source file, adds six tests to their suite and updates the page on rules. Three of the six fail on the released engine, one for each of the points above. The stored hashes in the engine test had to be made again, because they hold the old behaviour. The rest of the suite passes as before.</p>
       {agree && <p>Catanatron is a separate open source engine. At {num(agree.compared)} positions from its bot's games it listed the same legal moves as the patched engine{agree.differ ? `, except at ${agree.differ}` : ' every time'}.</p>}
       <p><a href="https://github.com/RobOHt/open-seat/blob/main/engine/patches/road-rules.patch">Read the patch</a></p>
       <h2 className="ask-title">One question</h2>

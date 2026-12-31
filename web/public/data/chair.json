@@ -1,0 +1,90 @@
+[
+ {
+  "id": "good-settler",
+  "name": "Good Settler itself",
+  "note": "Four copies of the same model, so this shows how even the chair is.",
+  "games": 400,
+  "wins": 95,
+  "low": 0.19841684319432581,
+  "high": 0.2815772931205065,
+  "vp": 7.3625,
+  "turns": 65.0875
+ },
+ {
+  "id": "opus",
+  "name": "Claude Opus 5.6",
+  "note": "Reads the position as text and picks from named moves.",
+  "games": 20,
+  "wins": 2,
+  "low": 0.027865893984153206,
+  "high": 0.30103820641179335,
+  "vp": 7.1,
+  "turns": 67.9
+ },
+ {
+  "id": "sonnet",
+  "name": "Claude Sonnet 5.6",
+  "note": "The same harness.",
+  "games": 20,
+  "wins": 0,
+  "low": 0,
+  "high": 0.16113012549493322,
+  "vp": 6.4,
+  "turns": 69.65
+ },
+ {
+  "id": "haiku",
+  "name": "Claude Haiku 5.5",
+  "note": "The same harness.",
+  "games": 100,
+  "wins": 0,
+  "low": 0,
+  "high": 0.03699480747600191,
+  "vp": 4.69,
+  "turns": 63.41
+ },
+ {
+  "id": "haiku-numbers",
+  "name": "Claude Haiku 5.5, first harness",
+  "note": "The same prompts, but moves are picked by number.",
+  "games": 100,
+  "wins": 2,
+  "low": 0.005501852234968185,
+  "high": 0.07001316294199365,
+  "vp": 4.2,
+  "turns": 62.94
+ },
+ {
+  "id": "alphabeta",
+  "name": "AlphaBeta",
+  "note": "Catanatron's search bot, two moves deep. It sees every hand and does not trade with players.",
+  "games": 200,
+  "wins": 4,
+  "low": 0.007804300176394188,
+  "high": 0.050287865505193874,
+  "vp": 4.7,
+  "turns": 63.605
+ },
+ {
+  "id": "greedy",
+  "name": "Simple rules",
+  "note": "Most pips first, then city, settlement, card, road. No trades.",
+  "games": 200,
+  "wins": 1,
+  "low": 0.0008831459893662054,
+  "high": 0.02777439986977148,
+  "vp": 4.07,
+  "turns": 64.545
+ },
+ {
+  "id": "random",
+  "name": "Random moves",
+  "note": "Any legal move.",
+  "games": 200,
+  "wins": 0,
+  "low": 0,
+  "high": 0.018846005918320894,
+  "vp": 2.3,
+  "turns": 59.795
+ }
+]

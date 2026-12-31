@@ -1,5 +1,5 @@
 import type { Engine } from './engine.ts'
-import { NODE_HEXES, PORT_NODES } from './topology.ts'
+import { EDGE_NODES, NODE_HEXES, PORT_NODES } from './topology.ts'
 
 export const RES = ['brick', 'lumber', 'wool', 'grain', 'ore'] as const
 export const DEV = ['knight', 'victory point', 'road building', 'year of plenty', 'monopoly'] as const
@@ -97,11 +97,18 @@ export function tell(b: View, a: number, n: View, names: string[]): string | nul
   return b.offer ? did(`took ${you ? 'your' : 'the'} offer back.`) : null
 }
 
+const tile = (v: View, h: number) => (v.board.resource[h] === 5 ? 'the desert' : `the ${v.board.number[h]} ${RES[v.board.resource[h]!]}`)
+/** An edge by the one or two hexes it borders. */
+export function way(v: View, e: number): string {
+  const [a, b] = EDGE_NODES[e]!, hexes = NODE_HEXES[a]!.filter((h) => NODE_HEXES[b]!.includes(h))
+  return hexes.length > 1 ? `road between ${tile(v, hexes[0]!)} and ${tile(v, hexes[1]!)}` : `road on the coast of ${tile(v, hexes[0]!)}`
+}
+
 /** A short name for a move, for lists of candidates. */
 export function short(v: View, a: number): string {
   if (a < 54) return `settlement at ${spot(v, a)}`
   if (a < 108) return `city at ${spot(v, a - 54)}`
-  if (a < 180) return 'a road'
+  if (a < 180) return way(v, a - A.road)
   if (a === A.roll) return 'roll the dice'
   if (a === A.end) return 'end the turn'
   if (a < A.robber) return `discard ${RES[a - A.discard]}`

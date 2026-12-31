@@ -29,8 +29,9 @@ while (Date.now() - t0 < 400000) {
   if (/steal from/.test(say)) { await shot('steal'); if (await click(p.locator('.moves .main'))) count('steal'); continue }
   if (/offers you/.test(say)) { await shot('offer'); if (await click(rnd(2) && (await btn('Take it').count()) ? btn('Take it') : btn('No thanks'))) count('answer'); continue }
   if (/said yes/.test(say)) { await shot('partner'); if (await click(btn('Trade with'))) count('partner'); continue }
-  if (/Roll the dice/.test(say)) { if (!seen.has('hint') && (await btn('What would').count())) { await click(btn('What would')); await shot('hint') } tradeTried = false; turnSteps = 0; const k = btn('Play knight'); if ((await k.count()) && rnd(2)) { if (await click(k)) count('knight') } else if (await click(btn('Roll the dice'))) count('roll'); continue }
+  if (/Roll the dice/.test(say)) { tradeTried = false; turnSteps = 0; const k = btn('Play knight'); if ((await k.count()) && rnd(2)) { if (await click(k)) count('knight') } else if (await click(btn('Roll the dice'))) count('roll'); continue }
   if (/You rolled/.test(say)) {
+    if (!seen.has('hint') && (await btn('What would').count())) { await click(btn('What would')); await p.waitForTimeout(100); await shot('hint') }
     if (++turnSteps > 14) { await click(btn('End turn')); continue }
     if (await p.locator('.pairs button').count()) { await shot('dev'); if (await click(p.locator('.pairs button'))) count('dev pick'); continue }
     let done = false

@@ -3,7 +3,7 @@ import { chance } from '../../lib/chance.ts'
 import type { Engine } from '../../lib/engine.ts'
 import { open, type Saved } from '../../lib/record.ts'
 import type { Trace } from '../../lib/verify.ts'
-import { A, short, tell, view, winner, type View } from '../../lib/view.ts'
+import { A, bundle, short, tell, view, winner, type View } from '../../lib/view.ts'
 import { Board, SEATS } from './Board.tsx'
 import { brain, loaded, type Moment } from './brain.ts'
 import { Cards, Players } from './Play.tsx'
@@ -79,10 +79,7 @@ export function Replay({ route, who }: { route: Source; who: string }) {
   const key = film.why && Object.keys(film.why).map(Number).filter((k) => k < at).sort((a, b) => b - a)[0]
   const reason = key === undefined ? null : { at: key, text: film.why![key]! }
   const seek = (n: number) => { setPlaying(false); setAt(Math.max(0, Math.min(total, n))) }
-  const odd = moments?.filter((m) => m.seat === 0 && m.choices > 1 && m.played !== m.action && !(m.played >= A.discard && m.played < A.robber))
-    .map((m) => ({ ...m, gap: Math.log(m.top[0]!.p / Math.max(m.pPlayed, 1e-6)) })).sort((a, b) => b.gap - a.gap).slice(0, 6).sort((a, b) => a.at - b.at)
-  const decisions = moments?.filter((m) => m.seat === 0 && m.choices > 1) ?? []
-  const agreed = decisions.filter((m) => m.played === m.action).length
+  const { decisions, agreed, odd } = compare(moments, film.trace.actions)
   return (
     <>
       <section className="sea">
@@ -103,16 +100,25 @@ export function Replay({ route, who }: { route: Source; who: string }) {
             <h2>{film.won === 0 ? `${who} won in ${film.turns.at(-1)} turns` : `${NAMES[film.won] ?? 'Nobody'} won, ${who === 'You' ? 'you' : who} had ${film.vp[0]} points`}</h2>
             {moments ? <>
               <Chart moments={moments} turns={film.turns} at={at} seek={seek} who={who} />
-              <p>{who === 'You' ? 'You' : who} and Good Settler agreed on {agreed} of {decisions.length} choices. {odd!.length ? 'They differed most here.' : ''}</p>
-              <ol className="odd">{odd!.map((m) => <Odd key={m.at} m={m} film={film} seek={seek} engine={e.current!} />)}</ol>
+              <p>{who === 'You' ? 'You' : who} and Good Settler agreed on {agreed} of {decisions} choices. {odd.length ? 'They differed most here.' : ''}</p>
+              <ol className="odd">{odd.map((m) => <Odd key={m.at} m={m} film={film} seek={seek} engine={e.current!} />)}</ol>
             </> : part === null ? <><p>Good Settler can score every position of this game from each chair.</p><button className="main" onClick={() => void score()}>Score this game</button>{loaded < 1 && <span className="note"> Loads the model, 18 MB.</span>}</>
               : <p className="load"><span style={{ width: `${part * 100}%` }} />{part < 0.5 && loaded < 1 ? 'Loading the model' : 'Scoring every move'}</p>}
           </div>
         </div>
       </section>
-      <section className="page"><h2>Every hand is open here</h2><p>While a game is played, nobody sees another hand, Good Settler included. In a replay all cards are face up. These are the cards in the chair at this move.</p><Cards n={v.players[0]!.resources} /></section>
+      <section className="page"><h2>Every hand is open here</h2><p>Good Settler never sees another hand while it plays. In a replay all cards are face up. These are the cards in the chair at this move.</p><Cards n={v.players[0]!.resources} /></section>
     </>
   )
+}
+
+const composing = (a: number) => a >= A.give && a <= A.open
+/** The chair's real choices next to Good Settler's. An offer is put together card by card but counts as one choice. */
+function compare(moments: Moment[] | null, actions: number[]) {
+  const mine = (moments ?? []).filter((m) => m.seat === 0 && m.choices > 1 && !(m.played >= A.discard && m.played < A.robber) && !(composing(m.played) && composing(actions[m.at - 1] ?? 0)))
+  const same = (m: Moment) => m.played === m.action || (composing(m.played) && composing(m.action))
+  const odd = mine.filter((m) => !same(m)).map((m) => ({ ...m, gap: Math.log(m.top[0]!.p / Math.max(m.pPlayed, 1e-6)) })).sort((a, b) => b.gap - a.gap).slice(0, 6).sort((a, b) => a.at - b.at)
+  return { decisions: mine.length, agreed: mine.filter(same).length, odd }
 }
 
 function Odd({ m, film, seek, engine }: { m: Moment; film: Film; seek: (n: number) => void; engine: Engine }) {
@@ -120,8 +126,14 @@ function Odd({ m, film, seek, engine }: { m: Moment; film: Film; seek: (n: numbe
     engine.reset(film.trace.seed, 3)
     for (let i = 0; i < m.at; i++) engine.step(film.trace.actions[i]!, 3)
     const v = view(engine, 3)
-    const label = (a: number) => (a >= A.road && a < A.roll ? `a road at edge ${a - A.road}` : short(v, a))
-    return [label(m.played), label(m.action)]
+    let played = short(v, m.played)
+    if (composing(m.played)) {
+      let i = m.at
+      while (composing(film.trace.actions[i]!) && film.trace.actions[i] !== A.open) engine.step(film.trace.actions[i++]!, 3)
+      const { give, want } = view(engine, 3).draft
+      played = `offer ${bundle(give)} for ${bundle(want)}`
+    }
+    return [played, composing(m.action) ? 'offer a trade' : short(v, m.action)]
   }, [m, film, engine])
   return <li><button className="link" onClick={() => seek(m.at)}>{film.turns[m.at] ? `Turn ${film.turns[m.at]}` : 'Placement'}</button><span>Played: {mine}. Good Settler: {theirs}{m.top[0]!.action === m.action ? `, ${Math.round(m.top[0]!.p * 100)}% sure` : ''}.</span></li>
 }
@@ -132,7 +144,7 @@ function Chart({ moments, turns, at, seek, who }: { moments: Moment[]; turns: nu
   const now = moments.findLast((m) => m.seat === 0 && m.at < Math.max(at, 1))
   return (
     <figure className="chart">
-      <figcaption>Each seat's own estimate of its chance to win. {now && <b>{who}: {Math.round(chance(now.value) * 100)}%</b>}</figcaption>
+      <figcaption>What Good Settler thinks each seat's chance is, from that seat's own cards. {now && <b>{who}: {Math.round(chance(now.value) * 100)}%</b>}</figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Chance of winning over the game" onClick={(ev) => { const b = ev.currentTarget.getBoundingClientRect(); seek(Math.round((((ev.clientX - b.left) / b.width) * W - 30) / (W - 34) * n)) }}>
         {[0, 0.25, 0.5, 0.75, 1].map((p) => <g key={p}><path d={`M30 ${y(p)}H${W}`} className={p === 0.25 ? 'even' : 'grid'} /><text x="25" y={y(p) + 4}>{p * 100}</text></g>)}
         {[3, 2, 1].map((s) => <path key={s} d={path(s)} fill="none" stroke={s === 2 ? '#9a927c' : SEATS[s]!.fill} strokeWidth="1.3" opacity=".55" />)}

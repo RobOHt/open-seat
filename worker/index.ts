@@ -24,6 +24,7 @@ export class Book extends DurableObject<Env> {
   }
   find(seed: string): number | null { return this.sql.exec<{ n: number }>('SELECT n FROM games WHERE seed = ?', seed).toArray()[0]?.n ?? null }
   get(n: number) { const r = this.sql.exec<Row>('SELECT * FROM games WHERE n = ?', n).toArray()[0]; return r ? out(r) : null }
+  remove(n: number) { this.sql.exec('DELETE FROM games WHERE n = ?', n) }
   board() {
     const all = this.sql.exec<Row>('SELECT n, won, vp, turns, hints, at FROM games ORDER BY n DESC LIMIT 2000').toArray()
     const mean = (f: (r: Row) => number) => (all.length ? all.reduce((a, r) => a + f(r), 0) / all.length : 0)
@@ -86,6 +87,7 @@ export default {
       if (url.pathname === '/api/board') return json(await book().board())
       if (url.pathname === '/api/games.jsonl') return new Response(await book().lines(), { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' } })
       const one = /^\/api\/games\/(\d{1,9})$/.exec(url.pathname)
+      if (one && request.method === 'DELETE') { if (request.headers.get('authorization') !== `Bearer ${env.SIGN}`) return problem('Nothing here.', 404); await book().remove(Number(one[1])); return json({ removed: one[1] }) }
       if (one) { const g = await book().get(Number(one[1])); return g ? json(g) : problem('This game is not here.', 404) }
       return problem('Nothing here.', 404)
     }

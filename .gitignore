@@ -11,3 +11,4 @@ __pycache__/
 *.tsbuildinfo
 /web/public/engine/good-settler.safetensors
 /study/games/
+/.py/
