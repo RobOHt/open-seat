@@ -24,5 +24,5 @@ export function verify(e: Engine, t: Trace, slot = 1): Verdict {
   }
   if (!e.done(slot)) return { ok: false, why: 'the game is not finished' }
   const v = view(e, slot)
-  return { ok: true, won: winner(v) === 0, vp: v.players.map((p) => p.vp), turns: v.turn, moves: t.actions.length, checked }
+  return { ok: true, won: winner(v) === 0, vp: v.players.map((p) => p.vp), turns: v.turn + 1, moves: t.actions.length, checked }
 }

@@ -122,9 +122,10 @@ def translate(a):
 def play(job):
     seed, depth = job
     s = play.seat = getattr(play, "seat", None) or Seat("fixed")
+    old = play.old = getattr(play, "old", None) or Seat("released", weights=False)
     import random; random.seed(seed)
     s.reset(seed); cmap = make_map(s.board[0]); players = [AlphaBetaPlayer(COLORS[0], depth=depth)] + [SimplePlayer(c) for c in COLORS[1:]]
-    actions, last, compared, differ, t0 = [], -1, 0, Counter(), time.time()
+    actions, last, compared, differ, t0 = [], -1, 0, Counter(), time.time(); apart = patched = 0
     def step(a): s.step(a); actions.append(int(a))
     while not s.done():
         if s.actor() != 0: step(s.think(1)); continue
@@ -138,6 +139,8 @@ def play(job):
             ids = translate(x)[:1]
             theirs |= {238 + 5 * min(divmod(i - 238, 5)) + max(divmod(i - 238, 5)) if 238 <= i < 263 else i for i in ids}
         compared += 1
+        old.state[0][:] = s.state[0]; old.board[0][:] = s.board[0]; old.L.seat_refresh(0)
+        if (old.legal() != legal).any(): apart += 1; patched += ours == theirs
         for a in ours ^ theirs: differ[("ours " if a in ours else "theirs ") + ("settle" if a < 54 else "city" if a < 108 else "road" if a < 180 else str(a))] += 1
         choice = players[0].decide(g, g.playable_actions)
         ids = translate(choice)
@@ -146,7 +149,7 @@ def play(job):
             if a < 54: last = a
             step(a)
     vp = [int(x) for x in s.get("player_vp", 4)]; t = s.get("turn_count", 2)
-    return dict(seed=f"{seed:016x}", actions=actions, won=vp[0] >= 10, vp=vp, turns=int(t[0]) + 256 * int(t[1]), compared=compared, differ=dict(differ), seconds=round(time.time() - t0, 1))
+    return dict(seed=f"{seed:016x}", actions=actions, won=vp[0] >= 10, vp=vp, turns=int(t[0]) + 256 * int(t[1]) + 1, compared=compared, apart=apart, patched=patched, differ=dict(differ), seconds=round(time.time() - t0, 1))
 
 
 if __name__ == "__main__":
@@ -155,4 +158,4 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "..", "study", "games", "alphabeta"), exist_ok=True)
     json.dump(G, open(os.path.join(HERE, "..", "study", "games", "alphabeta", f"batch-{first}.json"), "w"))
     d = sum((Counter(g["differ"]) for g in G), Counter())
-    print(f"AlphaBeta depth {depth}: {sum(g['won'] for g in G)} of {n} won, {sum(g['vp'][0] for g in G)/n:.2f} points, {sum(g['seconds'] for g in G)/n:.0f}s a game. Legal moves compared at {sum(g['compared'] for g in G)} decisions, differences {dict(d)}")
+    print(f"AlphaBeta depth {depth}: {sum(g['won'] for g in G)} of {n} won, {sum(g['vp'][0] for g in G)/n:.2f} points, {sum(g['seconds'] for g in G)/n:.0f}s a game. Legal moves compared at {sum(g['compared'] for g in G)} decisions, differences {dict(d)}. The released engine differs from the patched one at {sum(g['apart'] for g in G)}, where Catanatron agrees with the patch at {sum(g['patched'] for g in G)}")

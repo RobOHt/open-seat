@@ -1,8 +1,8 @@
 """Fits the win chance on half of the games, tests it on the other half, counts what the pages quote, and writes web/public/data/study.json."""
-import glob, json, os, random, re
+import json, os, re
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); X = np.load(f"{HERE}/out/values-100000.npy")
-seed, seat, turn, v, won = X.T; games = np.unique(seed); fit = np.isin(seed, games[: len(games) // 2]); test = ~fit
+HERE = os.path.dirname(os.path.abspath(__file__)); X = np.load(f"{HERE}/data/values.npz")        # study/calibration.py 100000 1000
+seed, turn, v, won = X["seed"], X["turn"], X["value"], X["won"].astype(np.float32); games = np.unique(seed); fit = np.isin(seed, games[: len(games) // 2]); test = ~fit
 z = np.arctanh(np.clip(v, -0.99999, 0.99999)) * 2                       # log odds the model states
 def curve(x, y, w, n=14):
     """A rising curve through n groups of values: weighted win rates, pooled where they would fall (isotonic), joined by straight lines."""
@@ -44,23 +44,11 @@ export function chance(value: number): number {{
   return Y[i - 1]! + ((Y[i]! - Y[i - 1]!) * (z - X[i - 1]!)) / (X[i]! - X[i - 1]!)
 }}
 """)
-def runs(d): return {json.load(open(f))["seed"]: json.load(open(f)) for f in glob.glob(f"{HERE}/games/{d}/*.json")}
+def runs(d): return {g["seed"]: g for g in json.load(open(f"{HERE}/../web/public/data/{d}.json"))}
 N, M = runs("haiku"), runs("haiku-numbers"); both = sorted(set(N) & set(M)); d = np.array([N[s]["vp"][0] - M[s]["vp"][0] for s in both])
 rng = np.random.default_rng(0); boot = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)]
-def placements(style):
-    said = wrong = 0
-    for f in glob.glob(f"{HERE}/out/haiku-{style}-*.log.json"):
-        for q in json.load(open(f)):
-            tail = q["prompt"].split("Your moves:")[-1]
-            if "Place a settlement on spot" not in tail: continue
-            try: r = json.loads(re.search(r"\{.*\}", q["reply"], re.S).group(0))
-            except Exception: continue
-            s = re.match(r"\s*spot (\d+)", r.get("why", ""), re.I)
-            if not s: continue
-            if style == "names": got = str(r["move"]).replace("settle-", "")
-            else: g = re.search(rf"\n{r['move']}\. Place a settlement on spot (\d+)", q["prompt"]); got = g and g.group(1)
-            said += 1; wrong += got != s.group(1)
-    return said, wrong
+PL = json.load(open(f"{HERE}/data/placements.json"))      # written by study/placements.py from the logs of the runs
+def placements(style): x = [p for p in PL if p["style"] == style]; return len(x), sum(p["said"] != p["played"] for p in x)
 ns, nw = placements("names"); ms, mw = placements("numbers")
 P = [re.search(r"(\d+) games, (\d+) moves, same move (\d+)/", l) for l in open(f"{HERE}/parity.txt")]
 out = dict(parity=dict(games=sum(int(x[1]) for x in P), moves=sum(int(x[2]) for x in P), same=sum(int(x[3]) for x in P)),

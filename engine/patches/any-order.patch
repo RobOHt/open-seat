@@ -1,0 +1,139 @@
+diff --git a/csrc/core/rules.inl b/csrc/core/rules.inl
+index 130a9ac..71f33a8 100644
+--- a/csrc/core/rules.inl
++++ b/csrc/core/rules.inl
+@@ -363,18 +363,21 @@ inline void pay_to_bank(GameState& s, uint8_t player, const uint8_t cost[5]) noe
+ }
+ 
+ // MAIN-phase road legality. The caller has already checked the edge is empty.
+-// An empty edge is buildable iff it is incident to a node in the player's road
+-// component (road_node_member), expanding from connected-component nodes over
+-// the static land graph. Component nodes are retained even after an opponent
+-// settles on them, so a road may extend from a node the player reached earlier
+-// (with a settlement or a road built while the node was not enemy-occupied)
+-// even if that node now carries an enemy building. Conversely a node the
+-// player only reached by building INTO an existing enemy building never joined
+-// the component and does not make incident edges buildable.
++// A new road must touch the player's own building, or one of the player's own
++// roads at an intersection that no opponent occupies. An opponent's settlement
++// therefore stops a road from being continued through it, also when the road
++// got there first (base-game FAQ, question 40).
+ inline bool road_connects(const GameState& s, uint8_t edge_id, uint8_t player) noexcept {
+-    uint8_t u = topology::edge_to_node[edge_id][0];
+-    uint8_t v = topology::edge_to_node[edge_id][1];
+-    return member_node(s, player, u) || member_node(s, player, v);
++    for (uint8_t i = 0; i < 2; ++i) {
++        uint8_t v = topology::edge_to_node[edge_id][i];
++        uint8_t n = s.node[v];
++        if (node_level(n) != NODE_EMPTY) {
++            if (node_owner(n) == player) return true;
++            continue;  // an opponent's building: no connection at this end
++        }
++        if (any_player_road_at(s, v, player)) return true;
++    }
++    return false;
+ }
+ 
+ inline void handle_build_settle(GameState& s, const BoardLayout& b, uint32_t action) noexcept {
+@@ -790,7 +793,7 @@ constexpr uint8_t LONGEST_ROAD_VP        = 2;
+ 
+ // Iterative DFS (explicit stack). Semantics identical to a recursive DFS: marks `edge` visited, explores onward edges
+ // through `exit_node`, un-marks on return. Path length = edges traversed.
+-// An edge whose exit node is opponent-occupied does NOT count (blocked).
++// A path cannot continue past an opponent's building, but the road that leads up to it counts.
+ static uint8_t lr_dfs(const GameState& s, uint8_t player,
+                        uint8_t root_edge, uint8_t root_entry,
+                        bool* visited) noexcept {
+@@ -826,7 +829,7 @@ static uint8_t lr_dfs(const GameState& s, uint8_t player,
+         }
+         if (descended) continue;
+         visited[f.edge] = false;
+-        uint8_t ret = uint8_t((f.blocked ? 0u : 1u) + f.max_branch);
++        uint8_t ret = uint8_t(1u + f.max_branch);
+         --sp;
+         if (sp > 0) {
+             if (ret > st[sp - 1].max_branch) st[sp - 1].max_branch = ret;
+@@ -840,12 +843,7 @@ static uint8_t lr_dfs(const GameState& s, uint8_t player,
+ inline uint8_t longest_road_for(const GameState& s, uint8_t player) noexcept {
+     uint8_t best = 0;
+     for (uint8_t v = 0; v < topology::NUM_NODES; ++v) {
+-        // Valid path roots are this player's component members only. This
+-        // includes nodes now occupied by an opponent that the player had
+-        // already reached with a road (they stay in the component), and excludes enemy nodes the player only reached after
+-        // the opponent settled there.
+-        if (!member_node(s, player, v)) continue;
+-
++        // A path may start at any end of the player's own roads.
+         for (uint8_t k = 0; k < topology::MAX_EDGES_PER_NODE; ++k) {
+             uint8_t e = topology::node_to_edge[v][k];
+             if (e == topology::NO_EDGE) break;
+@@ -863,10 +861,11 @@ inline uint8_t longest_road_for(const GameState& s, uint8_t player) noexcept {
+ // Called after any action that could mutate the road graph (own road build,
+ // free road via RB, opponent settlement that may split a road).
+ //
+-// Title rules:
+-//   - Need >=5 to claim.
+-//   - Holder loses title if their length drops below 5 (e.g., cut by an opponent).
+-//   - Transfer only on STRICT exceed (ties keep incumbent).
++// Title rules (base-game FAQ, questions 27 and 28):
++//   - Need >=5 to claim, and only a strictly longer road takes the title.
++//   - A holder whose road is cut keeps the title while no road is longer than theirs.
++//   - Otherwise the single longest road takes it. If several players tie for
++//     the longest, or nobody has 5, nobody holds the title.
+ inline void check_longest_road(GameState& s) noexcept {
+     uint8_t lens[NUM_PLAYERS];
+     for (uint8_t p = 0; p < NUM_PLAYERS; ++p) {
+@@ -877,38 +876,29 @@ inline void check_longest_road(GameState& s) noexcept {
+     uint8_t holder = s.longest_road_owner;
+     uint8_t holder_len = (holder != NO_PLAYER) ? lens[holder] : 0;
+ 
+-    // Cut-below-threshold: holder loses title.
+-    if (holder != NO_PLAYER && holder_len < LONGEST_ROAD_THRESHOLD) {
+-        s.player_vp[holder]              -= LONGEST_ROAD_VP;
+-        s.player_vp_without_dev[holder]  -= LONGEST_ROAD_VP;
+-        s.longest_road_owner             = NO_PLAYER;
+-        holder = NO_PLAYER;
+-        holder_len = 0;
+-    }
+-
+-    uint8_t threshold = (holder == NO_PLAYER) ? LONGEST_ROAD_THRESHOLD
+-                                              : uint8_t(holder_len + 1);
+-    // Seed just below the threshold so reaching it exactly claims the title.
+-    // (Previously hard-coded to 5, which forced the first claimant to reach 6:
+-    // a player with exactly 5 roads and no incumbent never got the title.)
+-    uint8_t winner   = NO_PLAYER;
+-    uint8_t winner_n = uint8_t(threshold - 1);
+-    for (uint8_t p = 0; p < NUM_PLAYERS; ++p) {
+-        if (lens[p] >= threshold && lens[p] > winner_n) {
+-            winner   = p;
+-            winner_n = lens[p];
++    uint8_t best = 0;
++    for (uint8_t p = 0; p < NUM_PLAYERS; ++p) if (lens[p] > best) best = lens[p];
++
++    uint8_t winner = NO_PLAYER;
++    if (best >= LONGEST_ROAD_THRESHOLD) {
++        if (holder != NO_PLAYER && holder_len == best) return;  // holder keeps it
++        uint8_t tied = 0;
++        for (uint8_t p = 0; p < NUM_PLAYERS; ++p) {
++            if (lens[p] == best) { winner = p; ++tied; }
+         }
++        if (tied > 1) winner = NO_PLAYER;
+     }
+-
+-    if (winner == NO_PLAYER || winner == holder) return;
++    if (winner == holder) return;
+ 
+     if (holder != NO_PLAYER) {
+         s.player_vp[holder]              -= LONGEST_ROAD_VP;
+         s.player_vp_without_dev[holder]  -= LONGEST_ROAD_VP;
+     }
+     s.longest_road_owner = winner;
+-    s.player_vp[winner]              += LONGEST_ROAD_VP;
+-    s.player_vp_without_dev[winner]  += LONGEST_ROAD_VP;
++    if (winner != NO_PLAYER) {
++        s.player_vp[winner]              += LONGEST_ROAD_VP;
++        s.player_vp_without_dev[winner]  += LONGEST_ROAD_VP;
++    }
+ }
+ 
+ inline void handle_play_road_building(GameState& s) noexcept {

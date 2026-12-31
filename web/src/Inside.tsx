@@ -24,18 +24,19 @@ export function Inside() {
         <p>It is a chance against three Good Settlers, for somebody who goes on playing like one. If you play differently, it can be wrong about you.</p></>}
 
       <h2>What Claude gets to see</h2>
-      <p>Each decision is one prompt with the position in words, the open spots nearby, its own plan from last time, and the legal moves. It answers with a move, a reason and a new plan. It can offer a trade or discard in one answer. You can read the reasons in the replays.</p>
-      {s && <p>The first version of this harness numbered the moves. Haiku would explain why spot 40 was best and answer 40, which was a different spot in the list. That happened in {s.harness.numbersWrong} of {s.harness.numbersSaid} opening placements where its reason starts with a spot number. With named moves it happened in {s.harness.namesWrong} of {s.harness.namesSaid}. On the same {s.harness.games} boards it then scored {s.harness.namesVp.toFixed(2)} points on average, up from {s.harness.numbersVp.toFixed(2)}. The 95% range of that difference runs from {s.harness.low.toFixed(2)} to {s.harness.high.toFixed(2)}, so it may be small. In wins there is nothing to see, {s.harness.namesWins} with names and {s.harness.numbersWins} with numbers.</p>}
+      <p>Each decision is one prompt with the position in words, what happened since its last decision, the open spots nearby, where the others can expand, its own plan from last time, and the legal moves. It answers with a move, a reason and a new plan. It can offer a trade or discard in one answer. You can read the reasons in the replays.</p>
+      {s && <p>The first version of this harness numbered the moves. Haiku would explain why spot 40 was best and answer 40, which was a different spot in the list. That happened in {s.harness.numbersWrong} of {s.harness.numbersSaid} opening placements where its reason starts with a spot number. With named moves it happened in {s.harness.namesWrong} of {s.harness.namesSaid}. A second repair came later. The prompt did not say that an offer had been refused, and Opus made the same offer again in the same turn in 129 of 597 cases. Now it does so in 11 of 529. Its results did not move much, with 2 wins in 20 games before and 1 in 20 after, and Sonnet went from 0 to 1.</p>}
+      {s && <p>Names in place of numbers changed little for Haiku's results. On the same {s.harness.games} boards it scored {s.harness.namesVp.toFixed(2)} points on average with names and {s.harness.numbersVp.toFixed(2)} with numbers, which is {s.harness.low <= 0 ? 'within what luck explains' : 'a small difference'}, and it won {s.harness.namesWins} and {s.harness.numbersWins}.</p>}
 
       <h2>A game is a training record</h2>
-      <p>A record holds the seed and the moves in about a kilobyte. A small script plays it again and writes the 1084 numbers their model sees, the legal moves, the move played and the result, under the names their fine-tuning script uses.</p>
-      <pre><code>{`curl -O https://open-seat.robinzhongsh2.workers.dev/api/games.jsonl
-python tools/dataset.py games.jsonl people.npz`}</code></pre>
+      <p>A record holds the seed and the moves in about a kilobyte. A small script plays it again and writes <code>obs</code>, <code>legal</code> and <code>action</code> as their fine-tuning script has them, plus the seat and the result. That script makes its own games, so it still needs a loader and the model's memory at each step. You need a clone of the repository for this.</p>
+      <pre><code>{`curl -O https://open-seat.robinzhongsh2.workers.dev/data/opus.json
+python tools/dataset.py opus.json opus.npz`}</code></pre>
 
       <h2>What this does not show</h2>
       <ul>
         <li>These are not the conditions of their rated games. People there can make counter-offers and chat, and this engine can't.</li>
-        <li>Claude ran at low effort and gets one question per decision. A better harness could do better.</li>
+        <li>Claude ran at low effort, gets one question per decision and keeps only its plan in between. Good Settler sees the whole board and remembers the game. A better harness could do better.</li>
         <li>The model saw the released engine's road rules when it was trained. The patch changes them.</li>
         <li>The people on the board chose to add their games, so their win rate is not a fair sample.</li>
       </ul>

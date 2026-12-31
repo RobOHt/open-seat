@@ -12,7 +12,7 @@ if (dir) mkdirSync(dir, { recursive: true })
 const seen = new Set(), shot = async (name) => { if (dir && !seen.has(name)) await p.screenshot({ path: `${dir}/${size}-${name}.png` }); seen.add(name) }
 await p.goto(url); await p.getByText('Fast opponents').click()
 let r = 7; const rnd = (n) => (r = (r * 48271) % 2147483647) % n
-const click = async (l) => { const n = await l.count(); if (!n) return false; const t = l.nth(rnd(n)); try { await (phone ? t.tap({ timeout: 1500 }) : t.click({ timeout: 1500 })); return true } catch (e) { errors.push('click: ' + e.message.split('\n')[0]); return false } }
+const click = async (l) => { const n = await l.count(); if (!n) return false; const t = l.nth(rnd(n)); try { await (phone ? t.tap({ timeout: 1500 }) : t.click({ timeout: 1500 })); return true } catch (e) { errors.push('click: ' + (e.message.match(/(waiting for locator.*|<[^>]{0,80}.*intercepts pointer events|element is not [a-z]+|detached[^\n]*)/g) ?? [e.message.slice(0, 200)]).slice(0, 3).join(' || ').slice(0, 330)); return false } }
 const btn = (name) => p.locator('.side button:enabled').filter({ hasText: name })
 const did = {}; const count = (k) => { did[k] = (did[k] ?? 0) + 1 }
 const t0 = Date.now(); let turnSteps = 0, tradeTried = false
@@ -49,7 +49,7 @@ while (Date.now() - t0 < 400000) {
 }
 await shot('end'); const say = await p.locator('.say').textContent()
 console.log(kind, size, `${((Date.now() - t0) / 1000).toFixed(0)}s`, say, JSON.stringify(did))
-if (await btn('Add this game').count()) { await click(btn('Add this game')); await p.locator('.end p', { hasText: /Checked|stopped|reached|problem/ }).waitFor({ timeout: 60000 }); console.log(await p.locator('.end p').textContent()) }
+if (await btn('Add this game').count()) { await click(btn('Add this game')); await p.locator('.end p', { hasText: /Checked|stopped|reached|problem/ }).waitFor({ timeout: 60000 }); console.log(await p.locator('.end p').textContent()); await p.reload(); await btn('Add this game').waitFor(); await click(btn('Add this game')); await p.locator('.end p', { hasText: /already|problem|reached/ }).waitFor({ timeout: 60000 }); console.log('again after a reload:', await p.locator('.end p').textContent()) }
 await click(btn('See where it turned')); await p.locator('.chart').waitFor({ timeout: 60000 }); await p.waitForTimeout(400); await shot('review')
 await p.evaluate(() => scrollTo(0, 500)); if (phone) await shot('review2'); console.log((await p.locator('.side p').allTextContents()).join(' | '))
 const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); console.log('sideways scroll', wide, 'errors', errors)

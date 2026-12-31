@@ -54,13 +54,21 @@ export function reach(v: View, me: number): Map<number, number> {
   return d
 }
 
-export function position(v: View): string {
+/** An opponent's harbours, and the open spots it can reach with at most one more road. */
+function ends(v: View, p: number): string {
+  const ports = v.players[p]!.ports.flatMap((has, r) => (has ? [r === 5 ? '3:1' : `2:1 ${RES[r]}`] : []))
+  const near = v.setup ? [] : [...reach(v, p)].filter(([n, d]) => d <= 1 && open(v, n)).sort((a, b) => a[1] - b[1] || pips(v, b[0]) - pips(v, a[0])).slice(0, 4).map(([n, d]) => `spot ${n} (${d ? '1 road away' : 'reached'})`)
+  return `${ports.length ? ` Harbours: ${ports.join(', ')}.` : ''}${near.length ? ` Can expand to ${near.join(', ')}.` : ''}`
+}
+
+export function position(v: View, news: string[] = []): string {
   const me = v.players[0]!, far = reach(v, 0), out: string[] = []
+  if (news.length) out.push(`Since your last decision: ${(news.length > 24 ? ['(earlier events left out)', ...news.slice(-24)] : news).join(' ')}\n`)
   out.push(v.setup ? 'Opening placement.' : `Turn ${v.turn + 1}. ${v.dice ? `Dice: ${v.dice}.` : 'Dice not rolled yet.'}`)
   if (!v.setup) out.push(`Your hand: ${bundle(me.resources)} (${me.cards} cards).${me.devs ? ` Development cards: ${me.dev.map((c, d) => c + me.fresh[d]! ? `${c + me.fresh[d]!} ${DEV[d]}${me.fresh[d] ? ' (new)' : ''}` : '').filter(Boolean).join(', ')}.` : ''} Bank rates: ${RES.map((r, i) => `${r} ${rate(me, i)}:1`).join(', ')}.`)
   v.players.forEach((p, i) => {
     const made = v.nodes.flatMap((n, k) => (n.owner === i ? [`${n.city ? 'city' : 'settlement'} at ${spot(v, k)}`] : []))
-    out.push(`${COLOR[i]}: ${i ? p.publicVp : p.vp} points, ${p.cards} cards, ${p.devs} development cards, ${p.knights} knights played, road length ${p.road}${v.longest === i ? ' (longest road)' : ''}${v.army === i ? ' (largest army)' : ''}. ${made.join('; ') || 'Nothing built yet'}.`)
+    out.push(`${COLOR[i]}: ${i ? p.publicVp : p.vp} points, ${p.cards} cards, ${p.devs} development cards, ${p.knights} knights played, road length ${p.road}${v.longest === i ? ' (longest road)' : ''}${v.army === i ? ' (largest army)' : ''}. ${made.join('; ') || 'Nothing built yet'}.${i ? ends(v, i) : ''}`)
   })
   const robber = v.board.resource[v.robber] === 5 ? 'the desert' : `${v.board.number[v.robber]} ${RES[v.board.resource[v.robber]!]}`
   out.push(`Robber on ${robber}. Bank: ${v.bank.map((c, r) => `${c} ${RES[r]}`).join(', ')}. ${v.deck} development cards left.`)
@@ -95,9 +103,9 @@ export function option(v: View, a: number): string {
   if (a === A.roadBuilding) return 'Play road building (two free roads)'
   if (a >= A.plenty && a < A.monopoly) return `Play year of plenty: take ${RES[Math.floor((a - A.plenty) / 5)]} and ${RES[(a - A.plenty) % 5]}`
   if (a >= A.monopoly && a < A.give) return `Play monopoly on ${RES[a - A.monopoly]}`
-  if (a === A.accept) return `Accept: you get ${bundle(v.offer!.give)} and give ${bundle(v.offer!.want)}`
-  if (a === A.decline) return 'Decline the offer'
-  if (a >= A.confirm && a < A.cancel) return `Trade with ${who(a - A.confirm)}, who said yes`
+  if (a === A.accept) return `Accept the offer from ${who(v.offer!.from)} (${v.players[v.offer!.from]!.publicVp} points): you get ${bundle(v.offer!.give)} and give ${bundle(v.offer!.want)}`
+  if (a === A.decline) return `Decline the offer from ${who(v.offer!.from)}, who wants ${bundle(v.offer!.want)} for ${bundle(v.offer!.give)}`
+  if (a >= A.confirm && a < A.cancel) return `Trade with ${who(a - A.confirm)} (${v.players[a - A.confirm]!.publicVp} points), who said yes: you give ${bundle(v.offer!.give)} and get ${bundle(v.offer!.want)}`
   return 'Take the offer back'
 }
 

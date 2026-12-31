@@ -15,7 +15,7 @@ export function Chair({ all }: { all: Challenger[] | null }) {
   return (
     <section className="page wide">
       <h1>Who has won from the chair</h1>
-      <p>Everyone plays the same seat against the same three opponents, Good Settler with the trade limits it had in ranked play. An equal player wins 25%. The bars show the 95% range.</p>
+      <p>Everyone plays the same seat against the same three opponents, Good Settler with the part of its ranked trade limits that was released. An equal player wins 25%. The bars show the 95% range.</p>
       <div className="ranks">
         {rows.map((c) => (
           <div key={c.id} className="rank">
@@ -32,7 +32,7 @@ export function Chair({ all }: { all: Challenger[] | null }) {
       {people && !people.games && <p>Nobody has added a game of their own yet. <a href="#/">Take the chair</a>.</p>}
       <h2>Every game here can be checked</h2>
       <p>A game is stored as its seed and its moves. The server plays each one again before it goes on the board. Every move has to be legal, and every move of the three opponents has to be exactly what Good Settler plays in that position. That works because the model gives the same bits in every browser, on the server and in the command line tool.</p>
-      <p>It does not stop everything. The page has to know the seed to roll the dice, so somebody who reads the memory of their own browser could look ahead.</p>
+      <p>It does not stop everything. The page has to know the seed to roll the dice, so somebody who reads the memory of their own browser could look ahead. A script can take the chair too, and people choose which games they add. The number of hints is what the page reports.</p>
       <p><a href="/api/games.jsonl">All games people added, as JSON lines</a></p>
     </section>
   )

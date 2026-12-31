@@ -3,7 +3,7 @@
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "tests"))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"), exist_ok=True); sys.path.insert(0, os.path.join(HERE, "..", "tests"))
 
 def run(job):
     from native import Seat
@@ -19,4 +19,4 @@ def run(job):
 if __name__ == "__main__":
     first, N = int(sys.argv[1]), int(sys.argv[2]); t = time.time()
     with ProcessPoolExecutor(10) as ex: X = np.concatenate(list(ex.map(run, [(first + i, 10) for i in range(0, N, 10)])))
-    np.save(os.path.join(HERE, "out", f"values-{first}.npy"), X); print(X.shape, f"{time.time()-t:.0f}s")
+    np.savez_compressed(os.path.join(HERE, "data", "values.npz"), seed=X[:, 0].astype(np.uint32), turn=X[:, 2].astype(np.int16), value=X[:, 3], won=X[:, 4].astype(bool)); print(X.shape, f"{time.time()-t:.0f}s")

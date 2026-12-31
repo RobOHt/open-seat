@@ -1,6 +1,7 @@
 // Players without a language model, for scale.
 //   node harness/simple.ts <random|greedy|good-settler> <first seed> <games>
 import { mkdirSync, writeFileSync } from 'node:fs'
+import type { Engine } from '../lib/engine.ts'
 import { seedOf } from '../lib/engine.ts'
 import { A, FLAG, rate, type View } from '../lib/view.ts'
 import { playGame, type Decision, type Player } from './chair.ts'
@@ -13,7 +14,11 @@ export class Random implements Player {
   constructor(seed: number) { this.r = (seed % 2147483646) + 1 }
   async decide(d: Decision) { this.r = (this.r * 48271) % 2147483647; return { moves: [d.legal[this.r % d.legal.length]!] } }
 }
-export class GoodSettler implements Player { async decide(d: Decision) { return { moves: [d.engine.think(true)] } } }
+/** Has to think at forced moves too, or its memory of the game is not the one Good Settler has. */
+export class GoodSettler implements Player {
+  async decide(d: Decision) { return { moves: [d.engine.think(true)] } }
+  forced(e: Engine) { e.think(true) }
+}
 
 /** The dumbest sensible rules: the spot with the most pips, then city, settlement, card, road. Never offers a trade. */
 export class Greedy implements Player {

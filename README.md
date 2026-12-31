@@ -16,13 +16,13 @@ One chair against three copies of [Good Settler](https://github.com/GoodStartLab
 <!-- results:start -->
 | in the chair | won | 95% range | points on average |
 |---|---|---|---|
-| Good Settler itself | 95 of 400 | 19.8% to 28.2% | 7.4 |
-| Claude Opus 5.6 | 2 of 20 | 2.8% to 30.1% | 7.1 |
-| AlphaBeta | 4 of 200 | 0.8% to 5.0% | 4.7 |
-| Claude Haiku 5.5, first harness | 2 of 100 | 0.6% to 7.0% | 4.2 |
+| Good Settler itself | 106 of 400 | 22.4% to 31.0% | 7.5 |
+| Claude Opus 5.6 | 1 of 20 | 0.9% to 23.6% | 7.0 |
+| Claude Sonnet 5.6 | 1 of 20 | 0.9% to 23.6% | 6.2 |
+| AlphaBeta | 4 of 200 | 0.8% to 5.0% | 4.6 |
 | Simple rules | 1 of 200 | 0.1% to 2.8% | 4.1 |
-| Claude Sonnet 5.6 | 0 of 20 | 0.0% to 16.1% | 6.4 |
-| Claude Haiku 5.5 | 0 of 100 | 0.0% to 3.7% | 4.7 |
+| Claude Haiku 5.5 | 0 of 100 | 0.0% to 3.7% | 4.4 |
+| Claude Haiku 5.5, first harness | 0 of 100 | 0.0% to 3.7% | 4.2 |
 | Random moves | 0 of 200 | 0.0% to 1.9% | 2.3 |
 <!-- results:end -->
 
@@ -36,7 +36,7 @@ An equal player wins 25%. Every one of these games was played again with `node s
 | `lib/` | What the browser, the server and the command line share: the host for the engine, a readable view of the state, the check of a game. |
 | `web/`, `worker/` | The page and the server (Cloudflare Worker, games in a Durable Object). |
 | `harness/` | Players for the open seat. `claude.ts` is the language model, `alphabeta.py` is Catanatron's bot, `simple.ts` has the rest. |
-| `study/` | The measurements behind every number on the page. |
+| `study/` | The measurements behind the numbers on the page, and [where each one is kept](study/README.md). |
 | `tools/dataset.py` | Recorded games to training rows. |
 
 ## The network without PyTorch
@@ -51,24 +51,26 @@ It uses 4-wide floats, no fused multiply-add and its own `exp` and `erf`. So the
 
 ## The road rules
 
-Three things about roads are off in the released engine and not listed in its documentation. [The page shows them](https://open-seat.robinzhongsh2.workers.dev/#/roads) with the two engines running side by side.
+In three places roads in the released engine differ from the game or from its own comments, and its documentation does not list them. The engine derives from fastCatan, so they may be older than this release. [The page shows them](https://open-seat.robinzhongsh2.workers.dev/#/roads) with the two engines running side by side.
 
-1. A road can go on through an opponent's settlement if it reached that intersection first. The publisher's [FAQ](https://www.catan.com/faq/basegame) says no in question 40.
+1. A road can go on through an opponent's settlement if it reached that intersection first. The publisher's [FAQ](https://www.catan.com/faq/basegame) says no in question 40. A comment in `rules.inl` describes this as intended. Catanatron did the same until [#377](https://github.com/bcollazo/catanatron/pull/377) in July 2026.
 2. A road that was first at both of its ends, with an opponent at each, is counted one short. A comment in `state.hpp` says it should count.
 3. When a longest road is cut and several players tie, the first in seat order gets the title. In question 28 nobody does.
 
 <!-- roads:start -->
-They are rare. In 2,000 games of the released model against itself, a road through an opponent was on offer in 346 games and built in 18. A road counted short moved the title in 2. The tie never came up. In 1,499 games of random moves the tie came up 4 times. [Catanatron](https://github.com/bcollazo/catanatron), a separate engine, listed the same legal moves as the patched one at all 11,513 positions I compared.
+They are rare. In 2,000 games of the released model against itself, a road through an opponent was on offer in 346 games and built in 18. A road counted short moved the title in 2. The tie never came up. In 1,499 games of random moves the tie came up 4 times. [Catanatron](https://github.com/bcollazo/catanatron), a separate engine, was compared at 11,484 positions from its bot's games. The released and the patched engine list different moves at 51 of them, and there Catanatron agrees with the patch every time.
 <!-- roads:end -->
 
 [`engine/patches/road-rules.patch`](engine/patches/road-rules.patch) applies to `good-settler` at `4242928` with `git apply`. It adds six tests, three of which fail without it. It also makes the stored hashes in `engine_golden.json` again, since they hold the old behaviour. The same change is on the `road-rules` branch of [my fork](https://github.com/RobOHt/good-settler/tree/road-rules).
 
 ## The harness
 
-Claude gets one prompt per decision with the position in words, its plan from last time and the legal moves by name. It answers with a move or a whole trade offer, a reason and a new plan. Runs used the Claude Code command line at low effort.
+Claude gets one prompt per decision with the position in words, what happened since its last decision, its plan and the legal moves by name. It answers with a move or a whole trade offer, a reason and a new plan. Runs used the Claude Code command line at low effort.
 
 <!-- harness:start -->
-The first version numbered the moves. Haiku explained why spot 40 was best and answered 40, which was another spot in the list. That happened in 25 of 197 opening placements whose reason starts with a spot number, and in 0 of 117 once moves had names. On the same 100 boards the named version scored 4.69 points on average and the numbered one 4.20 (difference 0.49, 95% range 0.08 to 0.90). It won 0 of them with names and 2 with numbers.
+The first version numbered the moves. Haiku explained why spot 40 was best and answered 40, which was another spot in the list. That happened in 28 of 193 opening placements whose reason starts with a spot number, and in 0 of 111 once moves had names. On the same 100 boards the named version scored 4.40 points on average and the numbered one 4.21 (difference 0.19, 95% range -0.18 to 0.56). It won 0 of them with names and 0 with numbers.
+
+A second repair came after a review. The prompt did not say that an offer had been refused, and Opus made the same offer again in the same turn in 129 of 597 cases. Now it is 11 of 529. The results in the table are from after that. Before it, Opus won 2 of 20 and Sonnet 0 of 20 on the same boards.
 <!-- harness:end -->
 
 ## Run it
@@ -95,21 +97,22 @@ GOODSETTLER_MODEL=$PWD/weights .py/bin/python tests/parity.py fixed online 0 5
 .py/bin/python tests/dataset.py
 ```
 
-Turn games into training rows (observation, legal moves, move, result):
+Turn games into training rows. They hold `obs`, `legal` and `action` as `train/finetune.py` has them, plus the seat and the result. That script makes its own games, so it would still need a loader and the model's memory at each step.
 
 ```bash
-curl -O https://open-seat.robinzhongsh2.workers.dev/api/games.jsonl
-.py/bin/python tools/dataset.py games.jsonl people.npz
+engine/build.sh native
+.py/bin/python tools/dataset.py web/public/data/opus.json opus.npz
+curl -O https://open-seat.robinzhongsh2.workers.dev/api/games.jsonl   # games people added, works the same
 ```
 
-Put a model in the chair: `node harness/claude.ts haiku 1 5`, then `node study/publish.ts`.
+Put a model in the chair: `node harness/claude.ts haiku 1 5`, then `node study/publish.ts` checks the new games and adds them to the table.
 
 ## What this does not show
 
 - The rated games had counter-offers, chat and a clock. This engine has none of them, so a win here says nothing about the rating.
-- Claude ran at low effort with one question per decision. A better harness could do better.
+- Claude ran at low effort with one question per decision, and between decisions it keeps only its plan. Good Settler sees the whole board and has a memory of the game. A better harness could do better.
 - Good Settler was trained on the released road rules and plays here on the patched ones.
-- People choose which games they add, so their win rate is not a fair sample.
+- People choose which games they add, and a script can play too, so the win rate of people is not a fair sample. The number of hints is what the page reports.
 - The page needs the seed to roll the dice. Somebody who reads their browser's memory could look ahead, and the check would not notice.
 
 ## How it was tested

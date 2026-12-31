@@ -35,12 +35,12 @@ const TEXT = {
   through: {
     title: 'A road goes on past an opponent',
     rule: "Question 40 of the publisher's FAQ asks if a road can go through another player's settlement. The answer is no, because a new road has to connect to your own road, settlement or city.",
-    why: 'The released engine remembers every intersection a player has reached, and keeps it when an opponent settles there later. The dashed line is the road in question. Good Settler built it.',
+    why: 'This looks deliberate. A comment in the source says a road may go on from a place the player reached earlier, even with an enemy building on it. Catanatron did the same until a fix in July 2026. The dashed line is the road in question, and Good Settler built it.',
   },
   short: {
     title: 'A road between two opponents is one short',
     rule: 'A comment in the engine says that a road ending at an opponent counts if it was there first. When that is true at both ends, the last piece still gets lost.',
-    why: 'This changed who held the longest road in two of the games. In this one Red takes the title from Plum with the move shown and wins two moves later. The two roads are equally long, so Plum should have kept it.',
+    why: 'This changed who held the longest road in two of the games. In this one Red takes the title from Plum with the dashed road and wins two moves later. The two roads are equally long, so Plum should have kept it.',
   },
   tie: {
     title: 'After a cut, a tie still has a winner',
@@ -55,19 +55,19 @@ const TEXT = {
 }
 
 export function Roads() {
-  const [r, setR] = useState<{ counts: Counts; agree?: { compared: number; differ: number }; results: Result[] } | null>(null), [trouble, setTrouble] = useState('')
-  useEffect(() => { void (async () => { const [e, d] = await Promise.all([both(), fetch('/data/roads.json').then((x) => x.json() as Promise<{ counts: Counts; agree?: { compared: number; differ: number }; cases: Case[] }>)]); setR({ counts: d.counts, agree: d.agree, results: d.cases.map((c) => ask(e, c)) }) })().catch((e: Error) => setTrouble(e.message)) }, [])
+  const [r, setR] = useState<{ counts: Counts; agree?: { compared: number; differ: number; apart: number; patched: number }; results: Result[] } | null>(null), [trouble, setTrouble] = useState('')
+  useEffect(() => { void (async () => { const [e, d] = await Promise.all([both(), fetch('/data/roads.json').then((x) => x.json() as Promise<{ counts: Counts; agree?: { compared: number; differ: number; apart: number; patched: number }; cases: Case[] }>)]); setR({ counts: d.counts, agree: d.agree, results: d.cases.map((c) => ask(e, c)) }) })().catch((e: Error) => setTrouble(e.message)) }, [])
   const n = r?.counts, agree = r?.agree
   return (
     <section className="page wide">
-      <h1>Where the released engine gets roads wrong</h1>
-      <p>I read the engine's source before building on it. Three things about roads are off, and its documentation does not list them. Both engines run on this page, the released one and the one with my patch, and they get the same bytes.</p>
+      <h1>Where the released engine differs on roads</h1>
+      <p>I read the engine's source before building on it. In three places its roads differ from the game or from its own comments, and the documentation does not list them. The engine derives from fastCatan, so they may be older than this release. Both engines run on this page, the released one and the one with my patch, and they get the same bytes.</p>
       {n && <p>All three are rare. In {num(n.games)} games of the released model against itself, a road through an opponent was on offer in {n.offered} games and it built one in {n.built}. A road counted short moved the title in {n.short}. The tie never came up there. It took {num(n.randomGames)} games of random moves to see it {n.randomTies} times.</p>}
       {trouble && <p className="trouble">{trouble}</p>}
       {r?.results.filter((x) => x.c.kind !== 'order').map((x) => <CaseView key={x.c.kind} x={x} />)}
       <h2>The patch</h2>
       <p>It changes one source file, adds six tests to their suite and updates the page on rules. Three of the six fail on the released engine, one for each of the points above. The stored hashes in the engine test had to be made again, because they hold the old behaviour. The rest of the suite passes as before.</p>
-      {agree && <p>Catanatron is a separate open source engine. At {num(agree.compared)} positions from its bot's games it listed the same legal moves as the patched engine{agree.differ ? `, except at ${agree.differ}` : ' every time'}.</p>}
+      {agree && <p>Catanatron is a separate open source engine. I compared its legal moves with both engines at {num(agree.compared)} positions from its bot's games. {agree.apart} of those positions tell the two engines apart, and at {agree.patched === agree.apart ? `all ${agree.apart}` : agree.patched} of them Catanatron agrees with the patch{agree.differ ? '' : '. At the others all three agree'}.</p>}
       <p><a href="https://github.com/RobOHt/open-seat/blob/main/engine/patches/road-rules.patch">Read the patch</a></p>
       <h2 className="ask-title">One question</h2>
       {n && <p>If every road counted up to the building that ends it, somebody else would have held the longest road at some point in {n.order} of the same {num(n.games)} games.</p>}
@@ -88,7 +88,7 @@ function CaseView({ x }: { x: Result }) {
   return (
     <article className="case">
       <div className="mapped"><Board v={shown} label={t.title} last={!road ? { kind: 'node', i: x.c.action } : null} />
-        {x.c.kind === 'through' && <svg className="over" viewBox="-268 -240 536 480" aria-hidden="true"><path d={`M${ax * 50} ${ay * 50}L${bx * 50} ${by * 50}`} className="ask" /></svg>}</div>
+        {road && <svg className="over" viewBox="-268 -240 536 480" aria-hidden="true"><path d={`M${ax * 50} ${ay * 50}L${bx * 50} ${by * 50}`} className="ask" /></svg>}</div>
       <div><h2>{t.title}</h2><p>{t.rule}</p>
         <div className="answers"><div><b>Released engine</b>{say(x.released)}{x.c.kind !== 'through' && <span className="note"><br />{lengths(x.released)}</span>}</div><div><b>{x.c.kind === 'order' ? 'If every road counted' : 'With the patch'}</b>{say(other)}{x.c.kind !== 'through' && <span className="note"><br />{lengths(other)}</span>}</div></div>
         <p>{t.why}</p></div>

@@ -16,6 +16,7 @@ let module: Promise<WebAssembly.Module> | null = null
 export const plainEngine = async () => new Engine(await (module ??= WebAssembly.compileStreaming(fetch('/engine/seat-fixed.wasm')).catch((e) => { module = null; throw e })))
 
 const KEY = 'open-seat-game'
+const save = (g: { seed: string; token: string | null; actions: number[]; hints: number }) => { try { localStorage.setItem(KEY, JSON.stringify({ seed: g.seed, token: g.token, actions: g.actions, hints: g.hints })) } catch { /* private window */ } }
 const quiet = (a: number) => (a >= A.give && a < A.open) || a === A.end || a === A.decline || (a >= A.discard && a < A.robber)
 const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms))
 
@@ -52,7 +53,7 @@ export function useGame() {
     const id = run.current
     chain.current = chain.current.then(() => (id === run.current ? brain.step(a) : null))
     chain.current.catch(fail)
-    try { localStorage.setItem(KEY, JSON.stringify({ seed: g.seed, token: g.token, actions: cur.current!.actions, hints: g.hints })) } catch { /* private window */ }
+    save(cur.current!)
     return true
   }, [fail])
 
@@ -74,6 +75,7 @@ export function useGame() {
       }
       let p: ReturnType<typeof play>
       try { p = play(begun.actions) } catch { begun = { ...begun, actions: [], hints: 0 }; p = play([]) }
+      save({ ...begun })
       show({ ...begun, ...p, legal: new Set(e.legalActions()), asked: null, turned: id })
       const { actions, seed } = begun
       chain.current = brain.load(setPart).then(() => { if (id === run.current) { setPart(1); return brain.game(seed, actions) } })
@@ -81,7 +83,7 @@ export function useGame() {
     } catch (err) { fail(err) }
   }, [fail])
 
-  useEffect(() => { void begin(false) }, [begin])
+  useEffect(() => { void begin(false); return () => { run.current++ } }, [begin])
 
   // Whoever is to act: a Good Settler moves, and on your turn it only thinks, so its memory of the game goes on.
   const n = game?.actions.length ?? -1, id = game?.turned ?? 0
@@ -116,6 +118,6 @@ export function useGame() {
     for (const a of list) { if (!e.legal(a, 2)) return false; e.step(a, 2) }
     return true
   }, [])
-  const hinted = useCallback(() => { const g = cur.current; if (g) show({ ...g, hints: g.hints + 1 }) }, [])
+  const hinted = useCallback(() => { const g = cur.current; if (g) { show({ ...g, hints: g.hints + 1 }); save(cur.current!) } }, [])
   return { game, part, trouble, fast, setFast, act, can, hinted, restart: () => begin(true), won: game ? winner(game.v) : -1 }
 }

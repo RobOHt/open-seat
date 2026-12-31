@@ -114,16 +114,16 @@
  },
  "harness": {
   "games": 100,
-  "namesVp": 4.69,
-  "numbersVp": 4.2,
-  "gap": 0.49,
-  "low": 0.08,
-  "high": 0.9,
+  "namesVp": 4.4,
+  "numbersVp": 4.21,
+  "gap": 0.19,
+  "low": -0.18,
+  "high": 0.56,
   "namesWins": 0,
-  "numbersWins": 2,
-  "namesSaid": 117,
+  "numbersWins": 0,
+  "namesSaid": 111,
   "namesWrong": 0,
-  "numbersSaid": 197,
-  "numbersWrong": 25
+  "numbersSaid": 193,
+  "numbersWrong": 28
  }
 }

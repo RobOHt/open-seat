@@ -1,0 +1,2130 @@
+[
+{
+"style": "names",
+"game": 900001,
+"said": "42",
+"played": "42",
+"why": "Spot 42 touches grain, brick and wool with 12 pips total, matching my plan to expand toward it."
+},
+{
+"style": "names",
+"game": 900002,
+"said": "40",
+"played": "40",
+"why": "Spot 40 has the highest pip count (12) and gives brick, grain and ore, so it covers three resource types."
+},
+{
+"style": "names",
+"game": 900003,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the highest pip count (11) on the board, giving the strongest early production."
+},
+{
+"style": "names",
+"game": 900003,
+"said": "8",
+"played": "8",
+"why": "Spot 8 has 7 pips and gives brick and grain, filling the grain gap next to my brick and wool settlement."
+},
+{
+"style": "names",
+"game": 900004,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 11 pips and touches ore, lumber and brick, the three resources I need for roads and cities."
+},
+{
+"style": "names",
+"game": 900004,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 9 pips and gives brick, lumber and wool, which matches my plan and covers road and settlement needs."
+},
+{
+"style": "names",
+"game": 900005,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 9 pips and gives lumber and wool, which I lack, to pair with my grain, brick and wool."
+},
+{
+"style": "names",
+"game": 900006,
+"said": "44",
+"played": "44",
+"why": "Spot 44 has the highest listed production (13 pips) and touches lumber and wool, a solid resource mix."
+},
+{
+"style": "names",
+"game": 900007,
+"said": "35",
+"played": "35",
+"why": "Spot 35 touches the most pips (13) and gives two brick plus ore, a strong resource mix for early roads and cities."
+},
+{
+"style": "names",
+"game": 900008,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has the most pips (12) and covers lumber and brick, the two cheapest resources for roads and settlements."
+},
+{
+"style": "names",
+"game": 900008,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has the highest pip count (11) and adds wool to my lumber and brick, so I'd have all three of those resources plus wool."
+},
+{
+"style": "names",
+"game": 900009,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has 11 pips and touches wool, ore and grain, the resources needed for cities and development cards."
+},
+{
+"style": "names",
+"game": 900010,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has the highest production (12 pips) and gives ore, grain and lumber, the mix I need for early roads and settlements."
+},
+{
+"style": "names",
+"game": 900011,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has 11 pips and gives grain, brick and wool, so it is the strongest opening production and covers the resources a settlement needs."
+},
+{
+"style": "names",
+"game": 900011,
+"said": "11",
+"played": "11",
+"why": "Spot 11 adds lumber, which I lack, on a 6-pip hex with grain and brick, and it fits my plan to expand toward spot 11."
+},
+{
+"style": "names",
+"game": 900012,
+"said": "43",
+"played": "43",
+"why": "Spot 43 has 11 pips and touches lumber, wool and grain, a diverse mix that opponents have not claimed."
+},
+{
+"style": "names",
+"game": 900012,
+"said": "34",
+"played": "34",
+"why": "Spot 34 has 10 pips and touches grain and lumber, the strongest resource mix on the board for early roads and settlements."
+},
+{
+"style": "names",
+"game": 900013,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 8 pips and touches ore and grain, which I need for cities and development cards."
+},
+{
+"style": "names",
+"game": 900014,
+"said": "29",
+"played": "29",
+"why": "Spot 29 has 10 pips across wool and lumber hexes, the highest-production spot available, and it gives me the roads and wool I need."
+},
+{
+"style": "names",
+"game": 900015,
+"said": "8",
+"played": "8",
+"why": "Spot 8 gives grain and brick, both on my plan, with 6 pips and no harbour needed."
+},
+{
+"style": "names",
+"game": 900016,
+"said": "17",
+"played": "17",
+"why": "Spot 17 has the highest pip count available (9) and brings in brick and grain, which matches my plan, plus a 3:1 harbour."
+},
+{
+"style": "names",
+"game": 900017,
+"said": "23",
+"played": "23",
+"why": "Spot 23 has the highest pip total (11) and touches grain and ore, which fits city and development costs."
+},
+{
+"style": "names",
+"game": 900018,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has 10 pips and brick, wool and ore, the most balanced resource mix among the high-pip spots."
+},
+{
+"style": "names",
+"game": 900018,
+"said": "41",
+"played": "41",
+"why": "Spot 41 gives grain, wool and ore with 10 pips, the best resource mix available and it complements my first settlement."
+},
+{
+"style": "names",
+"game": 900019,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has 8 pips across grain, lumber and wool, the most productive resource mix on the list and it pairs well with my 11 lumber settlement."
+},
+{
+"style": "names",
+"game": 900020,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has the highest pip count (11) and covers grain, brick and wool, the resources needed for roads, settlements and development cards."
+},
+{
+"style": "names",
+"game": 900022,
+"said": "29",
+"played": "29",
+"why": "Spot 29 has the highest pip count (12) and touches wool, lumber and grain, giving the broadest resource start."
+},
+{
+"style": "names",
+"game": 900022,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has 12 pips and gives wool and lumber, close to my first settlement's ore and wool plan."
+},
+{
+"style": "names",
+"game": 900023,
+"said": "29",
+"played": "29",
+"why": "Spot 29 has the most pips (12) and covers wool, grain and lumber, so it gives the best production and a balanced start."
+},
+{
+"style": "names",
+"game": 900024,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has the highest pip count available (10) and touches grain and brick, which pair well with the road and settlement costs."
+},
+{
+"style": "names",
+"game": 900024,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 8 pips and gives ore, brick and grain, matching my plan for ore and city income."
+},
+{
+"style": "names",
+"game": 900025,
+"said": "40",
+"played": "40",
+"why": "Spot 40 has 10 pips across lumber, grain and wool, the strongest pip count on the list."
+},
+{
+"style": "names",
+"game": 900026,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has 8 pips and gives brick, lumber, and ore, which covers the resources my grain-and-ore start lacks."
+},
+{
+"style": "names",
+"game": 900027,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 8 pips across two wool hexes (8 and 10) and a 2:1 lumber harbour, filling the wool gap that my grain, brick and lumber settlement leaves."
+},
+{
+"style": "names",
+"game": 900028,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has the highest pip count (12) and touches ore, lumber and grain, giving a strong, productive opening."
+},
+{
+"style": "names",
+"game": 900028,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has the highest listed pips (11) and gives grain, lumber and wool, matching my road plan toward it."
+},
+{
+"style": "names",
+"game": 900029,
+"said": "44",
+"played": "44",
+"why": "Spot 44 gives 8 pips across ore, grain and lumber, the balanced mix my plan calls for."
+},
+{
+"style": "names",
+"game": 900030,
+"said": "51",
+"played": "51",
+"why": "Spot 51 has 9 pips across grain and brick, plus a 2:1 ore harbour, and matches my plan."
+},
+{
+"style": "names",
+"game": 900031,
+"said": "43",
+"played": "43",
+"why": "Spot 43 has 10 pips and touches wool, grain and lumber, the most productive spread still open."
+},
+{
+"style": "names",
+"game": 900032,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has the most pips (12) and touches ore, grain, and wool, the resources needed for cities and development cards."
+},
+{
+"style": "names",
+"game": 900032,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has 9 pips and gives brick, ore and grain, matching my plan to reach brick first."
+},
+{
+"style": "names",
+"game": 900033,
+"said": "2",
+"played": "2",
+"why": "Spot 2 has 6 pips and gives grain and brick, which I need for roads and cities while diversifying my ore and lumber/wool start."
+},
+{
+"style": "names",
+"game": 900034,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has the most pips (11) and touches wool, brick and grain, so it covers every resource we need for roads and settlements."
+},
+{
+"style": "names",
+"game": 900035,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has the highest pip total (9) and gives access to wool and ore plus an ore 2:1 harbour, which suits cities and development cards."
+},
+{
+"style": "names",
+"game": 900036,
+"said": "51",
+"played": "51",
+"why": "Spot 51 has 8 pips, a 2:1 lumber harbour, and gives lumber and brick, which I lack for roads and settlements."
+},
+{
+"style": "names",
+"game": 900037,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has 9 pips across lumber and wool and matches my plan to settle there."
+},
+{
+"style": "names",
+"game": 900041,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the most pips (11) and touches wool and ore, which are needed for development cards and cities."
+},
+{
+"style": "names",
+"game": 900042,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has 9 pips and adds ore, which I lack, plus a 3:1 harbour, while complementing my grain, wool and lumber."
+},
+{
+"style": "names",
+"game": 900043,
+"said": "40",
+"played": "40",
+"why": "Spot 40 has 10 pips and gives grain, lumber and ore, the three resources a balanced opening needs."
+},
+{
+"style": "names",
+"game": 900043,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 8 pips and gives lumber, ore and grain, which covers roads, cities and development cards."
+},
+{
+"style": "names",
+"game": 900044,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has the highest pip total (8) and a 3:1 harbour, with two brick cards to support early roads."
+},
+{
+"style": "names",
+"game": 900045,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has the highest pip count (10) and touches grain at 8, which fits my plan to build toward cities."
+},
+{
+"style": "names",
+"game": 900046,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has 10 pips and touches lumber, brick and grain, so it covers the road and settlement resources with the highest production on offer."
+},
+{
+"style": "names",
+"game": 900046,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 9 pips and gives ore, lumber and brick, the resources my first settlement lacks."
+},
+{
+"style": "names",
+"game": 900047,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has the highest pip count (8) and touches brick, lumber and wool, which complements my starting grain-lumber-brick mix."
+},
+{
+"style": "names",
+"game": 900048,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has the highest pip total (11) and touches grain, wool and a 10-wool hex, giving strong production for settlements and development cards."
+},
+{
+"style": "names",
+"game": 900052,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the highest pip count (13) and gives grain, ore, and brick, covering most of the cards needed for settlements and cities."
+},
+{
+"style": "names",
+"game": 900053,
+"said": "10",
+"played": "10",
+"why": "Spot 10 shows the highest production on the list (12 pips), and it is available for my opening settlement."
+},
+{
+"style": "names",
+"game": 900053,
+"said": "34",
+"played": "34",
+"why": "Spot 34 has 10 pips and gives lumber, wool and grain, a balanced start with the strongest production on the list."
+},
+{
+"style": "names",
+"game": 900055,
+"said": "12",
+"played": "12",
+"why": "Spot 12 has the highest pip count on the board (10) and gives ore, ore, and wool, which supports city and development card plans."
+},
+{
+"style": "names",
+"game": 900056,
+"said": "42",
+"played": "42",
+"why": "Spot 42 has 9 pips and gives ore, lumber and grain, the resources I need for cities and development cards."
+},
+{
+"style": "names",
+"game": 900057,
+"said": "23",
+"played": "23",
+"why": "Spot 23 has 9 pips and gives grain, wool and brick, which covers most of the settlement cost."
+},
+{
+"style": "names",
+"game": 900058,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 11 pips and touches wool, brick and lumber, the resources needed for roads and settlements."
+},
+{
+"style": "names",
+"game": 900059,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has 10 pips and brings brick, grain and wool, the resources I'm missing next to my ore-heavy start."
+},
+{
+"style": "names",
+"game": 900062,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has 8 pips and gives brick, wool, and lumber, which complements my lumber/brick/grain start."
+},
+{
+"style": "names",
+"game": 900063,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has 9 pips and covers wool and grain, the most productive resource mix on offer."
+},
+{
+"style": "names",
+"game": 900064,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has 10 pips and gives wool, brick and lumber, which covers the resources I'm missing."
+},
+{
+"style": "names",
+"game": 900065,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 6 pips and a 2:1 grain harbour, and it sits on ore, which I need for cities."
+},
+{
+"style": "names",
+"game": 900066,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has 10 pips and touches ore, lumber and brick, giving a balanced start for roads and cities."
+},
+{
+"style": "names",
+"game": 900067,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the highest pip count (12) and touches three resource types (grain, ore, lumber), giving the most flexible start."
+},
+{
+"style": "names",
+"game": 900067,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has 9 pips and gives wool, grain, and brick, which covers the resources I'm missing."
+},
+{
+"style": "names",
+"game": 900068,
+"said": "20",
+"played": "20",
+"why": "Spot 20 gives lumber, brick and wool with 8 pips, and it matches my planned road target."
+},
+{
+"style": "names",
+"game": 900069,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has the highest pip count (9) and adds brick and wool, which I lack, with a good production mix."
+},
+{
+"style": "names",
+"game": 900070,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has 11 pips and gives lumber and ore, which I need for roads and later cities."
+},
+{
+"style": "names",
+"game": 900070,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has the most pips (10) and touches ore, lumber and grain, covering three resource types."
+},
+{
+"style": "names",
+"game": 900071,
+"said": "28",
+"played": "28",
+"why": "Spot 28 has 7 pips and yields grain and ore, the resources my city plan needs, and it matches my stated plan."
+},
+{
+"style": "names",
+"game": 900072,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the highest pip total (12) and gives wool and lumber, which are needed for early roads and settlements."
+},
+{
+"style": "names",
+"game": 900073,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has the most pips (12) and three different resource types (grain, wool, ore), so it produces steadily and supports every build."
+},
+{
+"style": "names",
+"game": 900075,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips (12) on the board, so it gives the strongest early production."
+},
+{
+"style": "names",
+"game": 900075,
+"said": "12",
+"played": "12",
+"why": "Spot 12 has 8 total pips and gives brick, lumber and wool, which covers the road materials and a settlement."
+},
+{
+"style": "names",
+"game": 900076,
+"said": "17",
+"played": "17",
+"why": "Spot 17 has 7 pips, lumber and grain for road and city building, and a 2:1 grain harbour."
+},
+{
+"style": "names",
+"game": 900077,
+"said": "42",
+"played": "42",
+"why": "Spot 42 has 11 pips and adds grain and brick, which complements my existing brick, wool and grain settlement."
+},
+{
+"style": "names",
+"game": 900078,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has the highest pip count (13) and touches grain, lumber and a mix of hexes for a flexible start."
+},
+{
+"style": "names",
+"game": 900078,
+"said": "36",
+"played": "36",
+"why": "Spot 36 has 8 pips and gives grain and wool, which pairs with my existing grain and lumber."
+},
+{
+"style": "names",
+"game": 900079,
+"said": "2",
+"played": "2",
+"why": "Spot 2 touches 8 grain and 10 lumber for 8 total pips, giving strong production and the resources I need for roads and settlements."
+},
+{
+"style": "names",
+"game": 900080,
+"said": "51",
+"played": "51",
+"why": "Spot 51 gives 8 pips on brick and ore, my missing city resource, and a 3:1 harbour."
+},
+{
+"style": "names",
+"game": 900081,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the highest pip count (12) and gives lumber, grain, and brick, a well-rounded start for the opening."
+},
+{
+"style": "names",
+"game": 900082,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 8 pips and produces ore, grain and lumber, the resources I need for cities and development cards."
+},
+{
+"style": "names",
+"game": 900083,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips on the board (11), and opening placement is free, so maximum production is the priority."
+},
+{
+"style": "names",
+"game": 900084,
+"said": "32",
+"played": "32",
+"why": "Spot 32 has the highest pip count listed (12) and gives lumber and grain, which are needed for roads, settlements, and cities."
+},
+{
+"style": "names",
+"game": 900084,
+"said": "34",
+"played": "34",
+"why": "Spot 34 has 9 pips and gives access to wool and grain, matching my plan for a lumber and grain engine."
+},
+{
+"style": "names",
+"game": 900085,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has 9 pips and gives brick and grain, which I need for roads, settlements and cities."
+},
+{
+"style": "names",
+"game": 900088,
+"said": "23",
+"played": "23",
+"why": "Spot 23 touches three different resources (lumber, grain, brick) and two 10-pip numbers, giving strong production and road-building materials."
+},
+{
+"style": "names",
+"game": 900089,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has the highest pip total (10) and touches wool and brick, which fund roads, settlements, and development cards."
+},
+{
+"style": "names",
+"game": 900090,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the highest pip count listed (12) and gives brick, grain and wool, covering the resources needed for roads and settlements."
+},
+{
+"style": "names",
+"game": 900090,
+"said": "21",
+"played": "21",
+"why": "Spot 21 has 10 pips across wool, grain and two 8-7 numbers, giving a strong second settlement with resources for development cards."
+},
+{
+"style": "names",
+"game": 900091,
+"said": "18",
+"played": "18",
+"why": "Spot 18 gives 9 pips across grain, brick and wool, a diverse mix that feeds city and road building."
+},
+{
+"style": "names",
+"game": 900093,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has 12 pips and covers ore, lumber and brick, the strongest opening resource mix on the board."
+},
+{
+"style": "names",
+"game": 900093,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has 8 pips and adds grain and wool, which I lack and need for cities and development cards."
+},
+{
+"style": "names",
+"game": 900094,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has 9 pips and a 2:1 grain harbour, the strongest available spot with good production."
+},
+{
+"style": "names",
+"game": 900095,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has 10 pips and gives brick plus lumber, covering the road resources I need while sharing the 8 lumber hex."
+},
+{
+"style": "names",
+"game": 900096,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the highest pip total (12) and gives brick, lumber and ore, a balanced start for roads and settlements."
+},
+{
+"style": "names",
+"game": 900096,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has 10 pips and gives brick and grain, the two resources I'm short of for early roads and settlements."
+},
+{
+"style": "names",
+"game": 900097,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the highest pip count (12) and touches brick, wool, and lumber, which covers the roads and settlements I need."
+},
+{
+"style": "names",
+"game": 900097,
+"said": "23",
+"played": "23",
+"why": "Spot 23 has the most pips (10) and covers lumber and two grain producers, which fits my plan."
+},
+{
+"style": "names",
+"game": 900098,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips (10) and gives lumber and wool, a strong start for road and settlement building."
+},
+{
+"style": "names",
+"game": 900098,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the highest pip count (10) and matches my plan to build toward a high-production settlement."
+},
+{
+"style": "names",
+"game": 900099,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips (12) and touches brick, grain and wool, so it produces the resources a road-and-settlement build needs."
+},
+{
+"style": "names",
+"game": 900099,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has the most pips (9) and gives grain, lumber and wool, which fills the gaps left by my first settlement's brick, grain and wool."
+},
+{
+"style": "names",
+"game": 900100,
+"said": "34",
+"played": "34",
+"why": "Spot 34 touches three resource types (lumber, grain, wool) with 12 pips, the highest production on the board."
+},
+{
+"style": "names",
+"game": 900100,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has 9 pips and covers grain, wool and lumber, which fits my plan."
+},
+{
+"style": "numbers",
+"game": 900001,
+"said": "13",
+"played": "15",
+"why": "Spot 13 has the most pips (11) and touches wool, lumber, and brick, so it gives the best production and resource spread."
+},
+{
+"style": "numbers",
+"game": 900001,
+"said": "2",
+"played": "2",
+"why": "Spot 2 gives 6 pips and adds grain and ore, which complements my brick settlement."
+},
+{
+"style": "numbers",
+"game": 900002,
+"said": "41",
+"played": "41",
+"why": "Spot 41 has two 12-pip hexes and gives brick, lumber and ore, the core road, settlement and city materials."
+},
+{
+"style": "numbers",
+"game": 900002,
+"said": "20",
+"played": "27",
+"why": "Spot 20 pairs 9 pips with wool and grain, which I need for development cards and settlements, and complements my brick, ore and lumber."
+},
+{
+"style": "numbers",
+"game": 900003,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 11 pips and gives wool, brick, and lumber, which covers the three resources roads and settlements need."
+},
+{
+"style": "numbers",
+"game": 900003,
+"said": "22",
+"played": "41",
+"why": "Spot 22 has 9 pips and adds ore for future cities, which complements my brick, wool, and lumber."
+},
+{
+"style": "numbers",
+"game": 900004,
+"said": "9",
+"played": "8",
+"why": "Spot 9 has the highest pip total (11) and gives a balanced start with lumber, ore, and brick."
+},
+{
+"style": "numbers",
+"game": 900004,
+"said": "28",
+"played": "45",
+"why": "Spot 28 adds grain and a 3:1 harbour with 8 pips, filling my missing resource while keeping ore income."
+},
+{
+"style": "numbers",
+"game": 900005,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips (13) and gives grain, brick and wool, the resources I need for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900005,
+"said": "11",
+"played": "11",
+"why": "Spot 11 gives 9 pips and lumber, which I lack, and it fits my plan to secure lumber for roads."
+},
+{
+"style": "numbers",
+"game": 900006,
+"said": "30",
+"played": "30",
+"why": "Spot 30 has 11 pips and touches ore, brick and grain, so it covers the three resources needed for roads, settlements and cities."
+},
+{
+"style": "numbers",
+"game": 900006,
+"said": "22",
+"played": "38",
+"why": "Spot 22 has 8 pips and covers grain, brick and wool, the resources I'm missing for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900007,
+"said": "41",
+"played": "41",
+"why": "Spot 41 has 11 pips and covers grain, lumber and brick, the broadest resource mix on the list."
+},
+{
+"style": "numbers",
+"game": 900007,
+"said": "2",
+"played": "2",
+"why": "Spot 2 has the most pips (6) and covers wool and grain, which I need for development cards and settlements."
+},
+{
+"style": "numbers",
+"game": 900008,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has the most pips (12) and covers lumber and brick, which I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900008,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has the most pips (9) plus a 3:1 harbour and two wool-producing hexes, so it is the strongest legal option here."
+},
+{
+"style": "numbers",
+"game": 900009,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has the highest pip count (12) on a grain and lumber mix, the best production available in this opening."
+},
+{
+"style": "numbers",
+"game": 900009,
+"said": "31",
+"played": "31",
+"why": "Spot 31 gives ore, grain and wool with 9 pips, filling the resources my lumber-heavy start lacks."
+},
+{
+"style": "numbers",
+"game": 900010,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has the highest pip count (12) and gives ore, grain, and lumber, so it's the strongest opening resource mix."
+},
+{
+"style": "numbers",
+"game": 900010,
+"said": "0",
+"played": "0",
+"why": "Spot 0 has 5 pips and a 2:1 grain harbour, a strong, flexible second-settlement spot for early cities."
+},
+{
+"style": "numbers",
+"game": 900011,
+"said": "44",
+"played": "44",
+"why": "Spot 44 has the highest pip count (13) and touches brick, lumber and grain, giving a balanced start."
+},
+{
+"style": "numbers",
+"game": 900011,
+"said": "25",
+"played": "25",
+"why": "Spot 25 touches 8 lumber and 4 wool for 8 total pips, filling my missing wool with a strong production spot."
+},
+{
+"style": "numbers",
+"game": 900012,
+"said": "24",
+"played": "24",
+"why": "Spot 24 gives 10 pips on wool, grain and brick, the best mix of high-value resources for an early settlement."
+},
+{
+"style": "numbers",
+"game": 900012,
+"said": "22",
+"played": "22",
+"why": "Spot 22 gives 6 pips and brick, lumber and grain, which matches my plan to get lumber and a second settlement on those resources."
+},
+{
+"style": "numbers",
+"game": 900013,
+"said": "12",
+"played": "12",
+"why": "Spot 12 has 11 pips across brick and lumber, the two resources needed for roads and early expansion."
+},
+{
+"style": "numbers",
+"game": 900013,
+"said": "10",
+"played": "10",
+"why": "Spot 10 pairs 8 brick and 10 grain for 8 pips, giving good resource diversity next to my 8-brick, 9-lumber, 11-brick start."
+},
+{
+"style": "numbers",
+"game": 900014,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has 10 pips and gives lumber, grain, and ore, a well-rounded opening."
+},
+{
+"style": "numbers",
+"game": 900014,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 7 pips and touches brick and grain, which matches my expansion plan, and it has a 3:1 harbour."
+},
+{
+"style": "numbers",
+"game": 900015,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips (11) and covers grain, brick and wool, giving a balanced opening."
+},
+{
+"style": "numbers",
+"game": 900015,
+"said": "20",
+"played": "20",
+"why": "Spot 20 adds ore and lumber with 8 pips, covering the resources my first settlement lacks."
+},
+{
+"style": "numbers",
+"game": 900016,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has 12 pips and covers brick, grain and wool, the resources needed for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900016,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has 8 pips and gives lumber, wool and grain, which fills my missing resource and matches my plan."
+},
+{
+"style": "numbers",
+"game": 900017,
+"said": "30",
+"played": "30",
+"why": "Spot 30 has 11 pips and covers wool, grain and lumber, the most productive and diverse opening spot available."
+},
+{
+"style": "numbers",
+"game": 900017,
+"said": "13",
+"played": "12",
+"why": "Spot 13 has 10 pips and gives wool and grain, which fits my economy plan."
+},
+{
+"style": "numbers",
+"game": 900018,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has the most pips (10) and gives brick, wool and ore, so it covers three resources."
+},
+{
+"style": "numbers",
+"game": 900018,
+"said": "41",
+"played": "41",
+"why": "Spot 41 has the highest pip count (10) and covers grain, wool and ore, the resources I need for cities and development cards."
+},
+{
+"style": "numbers",
+"game": 900019,
+"said": "10",
+"played": "9",
+"why": "Spot 10 has 9 pips and gives brick, grain, and lumber, the resources needed for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900019,
+"said": "24",
+"played": "24",
+"why": "Spot 24 gives 9 pips across brick, grain and wool, which diversifies my resources, since my first settlement already covers brick, grain and lumber."
+},
+{
+"style": "numbers",
+"game": 900020,
+"said": "29",
+"played": "29",
+"why": "Spot 29 has the highest pip total (13) and gives wool, lumber and brick, a good mix for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900020,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has 8 pips and gives lumber and grain, which complements my wool, lumber and brick start."
+},
+{
+"style": "numbers",
+"game": 900021,
+"said": "10",
+"played": "9",
+"why": "Spot 10 has 11 pips and produces wool, lumber and grain, covering three resources I'll need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900021,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the highest pip count (12) on the list, so it's the strongest production option available."
+},
+{
+"style": "numbers",
+"game": 900022,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the highest total pip count (12) and gives wool and lumber, which are needed for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900023,
+"said": "10",
+"played": "10",
+"why": "Spot 10 hits 10 pips on grain, brick, and wool, giving a balanced resource mix for early expansion."
+},
+{
+"style": "numbers",
+"game": 900023,
+"said": "8",
+"played": "8",
+"why": "Spot 8 has the most pips (7) and gives grain and wool, which I need for development cards and cities."
+},
+{
+"style": "numbers",
+"game": 900024,
+"said": "22",
+"played": "22",
+"why": "Spot 22 touches the most pips (10) across grain and brick, the highest production available in this list."
+},
+{
+"style": "numbers",
+"game": 900024,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 8 pips and touches ore, brick and grain, covering my build plan better than the other high-pip options."
+},
+{
+"style": "numbers",
+"game": 900025,
+"said": "40",
+"played": "40",
+"why": "Spot 40 has the most pips (10) and gives lumber, grain and wool, covering three resources."
+},
+{
+"style": "numbers",
+"game": 900025,
+"said": "21",
+"played": "21",
+"why": "Spot 21 gives brick, which I lack and need for roads, and its 9 pips are strong."
+},
+{
+"style": "numbers",
+"game": 900026,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has 10 pips and touches lumber, ore and grain, so it gives a balanced start."
+},
+{
+"style": "numbers",
+"game": 900026,
+"said": "14",
+"played": "14",
+"why": "Spot 14 covers brick and lumber with 7 pips and a 3:1 harbour, the best mix for the second opening settlement."
+},
+{
+"style": "numbers",
+"game": 900027,
+"said": "32",
+"played": "32",
+"why": "Spot 32 has the most pips (12) and covers grain, brick and lumber, so it gives the strongest early production and the resources for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900027,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 8 pips on two wool hexes and a 2:1 lumber harbour, and I have no wool yet, which settlements and development cards both need."
+},
+{
+"style": "numbers",
+"game": 900028,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has the most pips (12) and gives ore, lumber and grain, so it covers the resources I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900028,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has the highest pip count (11) and gives grain, lumber and wool, which covers most of what settlements and roads need."
+},
+{
+"style": "numbers",
+"game": 900029,
+"said": "24",
+"played": "24",
+"why": "Spot 24 touches ore, lumber, and grain with 10 total pips, the most balanced high-value opening."
+},
+{
+"style": "numbers",
+"game": 900029,
+"said": "14",
+"played": "17",
+"why": "Spot 14 offers 8 pips plus lumber and ore, matching my ore, lumber, and grain plan, and it comes with a 3:1 harbour."
+},
+{
+"style": "numbers",
+"game": 900030,
+"said": "44",
+"played": "44",
+"why": "Spot 44 gives 11 pips across brick and lumber, the two resources roads and settlements need most."
+},
+{
+"style": "numbers",
+"game": 900030,
+"said": "33",
+"played": "33",
+"why": "Spot 33 gives grain, lumber and brick with 8 pips, matching my plan to balance resources toward grain and ore."
+},
+{
+"style": "numbers",
+"game": 900031,
+"said": "9",
+"played": "8",
+"why": "Spot 9 has 10 pips and touches ore and two grain, covering city and development resources."
+},
+{
+"style": "numbers",
+"game": 900031,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips (7) and touches ore, grain and lumber, so it gives a balanced start for the city and development engine."
+},
+{
+"style": "numbers",
+"game": 900032,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has the most pips (12) and gives ore, grain and wool, so it covers all three key build resources."
+},
+{
+"style": "numbers",
+"game": 900032,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the highest pip count (9) and gives brick, ore and grain, a balanced start for cities and roads."
+},
+{
+"style": "numbers",
+"game": 900033,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has the most pips in the list (13) and covers lumber, wool and ore, so it gives the most balanced early income."
+},
+{
+"style": "numbers",
+"game": 900033,
+"said": "36",
+"played": "36",
+"why": "Spot 36 has the most pips (9) and touches ore on two hexes, which feeds the city plan."
+},
+{
+"style": "numbers",
+"game": 900034,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has 10 pips and covers brick, lumber, and wool, the resources I need for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900034,
+"said": "24",
+"played": "24",
+"why": "Spot 24 gives 8 grain and 12 ore, the resources my plan needs for cities and development cards, with 6 pips."
+},
+{
+"style": "numbers",
+"game": 900035,
+"said": "13",
+"played": "12",
+"why": "Spot 13 has the highest pip count (13) and gives wool, lumber and ore, a balanced start."
+},
+{
+"style": "numbers",
+"game": 900035,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has the most pips (9) and covers wool and ore, with a 2:1 ore harbour."
+},
+{
+"style": "numbers",
+"game": 900036,
+"said": "43",
+"played": "43",
+"why": "Spot 43 has 10 pips and covers grain, lumber, and brick, so it gives me the road and settlement resources with no duplicate-resource weakness."
+},
+{
+"style": "numbers",
+"game": 900036,
+"said": "14",
+"played": "14",
+"why": "Spot 14 offers 8 pips and a 2:1 wool harbour, the strongest option on the list."
+},
+{
+"style": "numbers",
+"game": 900037,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has the most pips (12) and gives me lumber and ore, which are the core resources for roads and cities."
+},
+{
+"style": "numbers",
+"game": 900037,
+"said": "4",
+"played": "4",
+"why": "Spot 4 gives a 6-pip lumber hex plus a 2:1 ore harbour, which fits my lumber and ore engine plan."
+},
+{
+"style": "numbers",
+"game": 900038,
+"said": "33",
+"played": "33",
+"why": "Spot 33 gives brick, grain and ore plus 11 pips, the most productive and most diverse legal start."
+},
+{
+"style": "numbers",
+"game": 900038,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the most pips (9) and gives brick, lumber and grain, which fills the lumber gap next to our ore-and-grain start."
+},
+{
+"style": "numbers",
+"game": 900039,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has the highest pip count on the list (12) and gives strong production with diverse resources."
+},
+{
+"style": "numbers",
+"game": 900039,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips on the list (10) and gives grain and brick, which my settlement lacks."
+},
+{
+"style": "numbers",
+"game": 900040,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the highest pip total (11) and touches brick and ore, giving a strong, diverse start."
+},
+{
+"style": "numbers",
+"game": 900040,
+"said": "4",
+"played": "4",
+"why": "Spot 4 gives 6 pips plus a 2:1 grain harbour, and adds wool and brick to my ore-and-brick base."
+},
+{
+"style": "numbers",
+"game": 900041,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the most pips (11) and brings wool, ore and wool, so it is the strongest open settlement spot."
+},
+{
+"style": "numbers",
+"game": 900041,
+"said": "17",
+"played": "24",
+"why": "Spot 17 gives 8 pips, a 2:1 wool harbour, and grain and lumber to round out my wool and ore opening."
+},
+{
+"style": "numbers",
+"game": 900042,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has the most pips on the board (11) and gives wool, grain and lumber, which the other three players are not all covering."
+},
+{
+"style": "numbers",
+"game": 900042,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has the highest pip total (11) and gives wool and lumber, which I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900043,
+"said": "24",
+"played": "24",
+"why": "Spot 24 has the most pips on the board (9) and touches brick and lumber, which I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900043,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has 8 pips and adds wool and grain to our brick and lumber, which we lack."
+},
+{
+"style": "numbers",
+"game": 900044,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has the highest pip total (12) and touches brick, wool and lumber, so it gives a diverse start."
+},
+{
+"style": "numbers",
+"game": 900044,
+"said": "39",
+"played": "39",
+"why": "Spot 39 has 8 pips and gives grain and ore, the two resources my opening settlement lacks, for a balanced hand."
+},
+{
+"style": "numbers",
+"game": 900045,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips (11) and gives brick and wool, which both matter for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900045,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has the most pips (10) and covers wool, lumber and grain, which fits my plan."
+},
+{
+"style": "numbers",
+"game": 900046,
+"said": "12",
+"played": "11",
+"why": "Spot 12 has 10 pips and touches ore, lumber and brick, giving a balanced opening with good production."
+},
+{
+"style": "numbers",
+"game": 900047,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 10 pips across brick, lumber and grain, the most productive and balanced option available."
+},
+{
+"style": "numbers",
+"game": 900047,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has 8 total pips across brick, lumber, and wool, filling my missing wool while keeping my current resources."
+},
+{
+"style": "numbers",
+"game": 900048,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips (8) of the available options, giving the strongest early production."
+},
+{
+"style": "numbers",
+"game": 900048,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has 9 pips and gives brick, grain, and lumber, the most useful mix of the options."
+},
+{
+"style": "numbers",
+"game": 900049,
+"said": "30",
+"played": "30",
+"why": "Spot 30 has the highest pip count (13) and gives ore and grain, which I need for cities and development cards."
+},
+{
+"style": "numbers",
+"game": 900049,
+"said": "2",
+"played": "2",
+"why": "Spot 2 adds wool and brick, which my ore and grain settlements lack, and totals 7 pips."
+},
+{
+"style": "numbers",
+"game": 900050,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has 9 pips and touches grain, lumber, and brick, so it gives the most balanced resource access."
+},
+{
+"style": "numbers",
+"game": 900050,
+"said": "2",
+"played": "2",
+"why": "Spot 2 has 8 pips and touches 8 lumber and 10 wool, the best production on offer."
+},
+{
+"style": "numbers",
+"game": 900051,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has 12 pips and touches ore, lumber, and grain, giving the strongest single-settlement production with a balanced resource mix."
+},
+{
+"style": "numbers",
+"game": 900051,
+"said": "5",
+"played": "5",
+"why": "Spot 5 adds brick (8 pips-weighted, 5 pips) to my ore, lumber and grain, so I can build roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900052,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the most pips on offer (13) and yields grain, ore and brick, so it covers all three resources needed for roads, cities and development cards."
+},
+{
+"style": "numbers",
+"game": 900052,
+"said": "2",
+"played": "2",
+"why": "Spot 2 touches 8 brick and 11 brick for 7 pips, the strongest production on the list and a solid brick source."
+},
+{
+"style": "numbers",
+"game": 900053,
+"said": "10",
+"played": "10",
+"why": "Spot 10 touches the most pips (12), giving the strongest early production for a free opening settlement."
+},
+{
+"style": "numbers",
+"game": 900054,
+"said": "5",
+"played": "4",
+"why": "Spot 5 (listed as spot 4 in the menu's numbering, 9 pips, 3:1 harbour, wool and grain) has the highest production of the options."
+},
+{
+"style": "numbers",
+"game": 900054,
+"said": "44",
+"played": "44",
+"why": "Spot 44 has 10 pips and adds lumber and grain, which I lack for roads and cities alongside my 8-wool and 5-grain settlement."
+},
+{
+"style": "numbers",
+"game": 900055,
+"said": "25",
+"played": "25",
+"why": "Spot 25 gives lumber and brick with 6 pips, matching my plan to expand toward those resources from my 8 brick settlement."
+},
+{
+"style": "numbers",
+"game": 900056,
+"said": "24",
+"played": "24",
+"why": "Spot 24 touches three hexes totaling 11 pips across wool and lumber, the highest-production opening available."
+},
+{
+"style": "numbers",
+"game": 900056,
+"said": "14",
+"played": "14",
+"why": "Spot 14 touches our 10-wool and 6-grain hexes with 8 pips and a 3:1 harbour, the strongest option that fits our plan."
+},
+{
+"style": "numbers",
+"game": 900057,
+"said": "13",
+"played": "15",
+"why": "Spot 13 has 8 pips and gives brick, grain, and wool, the most productive and most diverse start on the list."
+},
+{
+"style": "numbers",
+"game": 900057,
+"said": "33",
+"played": "33",
+"why": "Spot 33 has the most pips (10) and covers lumber, brick, and grain, the resources roads and settlements need."
+},
+{
+"style": "numbers",
+"game": 900058,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 11 pips and gives me brick, lumber and wool, a balanced start for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900058,
+"said": "18",
+"played": "29",
+"why": "Spot 18 covers brick, lumber and grain with 8 pips, which complements my wool-heavy first settlement."
+},
+{
+"style": "numbers",
+"game": 900059,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the highest pip total among the options and gives grain, grain and wool, a useful mix for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900059,
+"said": "2",
+"played": "2",
+"why": "Spot 2 combines 8 pips with lumber and grain, filling my missing lumber while keeping strong grain production."
+},
+{
+"style": "numbers",
+"game": 900060,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips (11) and gives wool, wool and grain, a useful spread of resources."
+},
+{
+"style": "numbers",
+"game": 900060,
+"said": "30",
+"played": "30",
+"why": "Spot 30 has 8 pips and touches both grain and wool, matching my wool and grain engine plan."
+},
+{
+"style": "numbers",
+"game": 900061,
+"said": "13",
+"played": "12",
+"why": "Spot 13 lists the highest pip count (13) and gives brick, grain and a 2:1 ore harbour, so it is the strongest starting settlement."
+},
+{
+"style": "numbers",
+"game": 900061,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has the most pips on the list (9) and gives brick and grain plus a 2:1 ore harbour."
+},
+{
+"style": "numbers",
+"game": 900062,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has the most pips (13) and covers lumber, brick and grain, the resources a road-and-settlement build needs."
+},
+{
+"style": "numbers",
+"game": 900062,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has the highest pip count (8) and gives wool, brick and lumber, which supports the wool-and-ore plan."
+},
+{
+"style": "numbers",
+"game": 900063,
+"said": "42",
+"played": "42",
+"why": "Spot 42 has the highest pip count (12) and touches wool, ore and lumber, so it gives strong production and diversity."
+},
+{
+"style": "numbers",
+"game": 900063,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has 9 pips and adds grain, which I lack, with no overlap on my ore and lumber settlement."
+},
+{
+"style": "numbers",
+"game": 900064,
+"said": "13",
+"played": "12",
+"why": "Spot 13 has the highest production listed (11 pips) and adds ore, which I need for cities."
+},
+{
+"style": "numbers",
+"game": 900064,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the highest pip count (10) and yields brick and lumber, which I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900065,
+"said": "41",
+"played": "41",
+"why": "Spot 41 touches 12 pips across ore, lumber and wool, the most total production with the best resource spread still open."
+},
+{
+"style": "numbers",
+"game": 900065,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 6 pips across ore and lumber, plus a 2:1 grain harbour, which fills gaps in my current resource mix."
+},
+{
+"style": "numbers",
+"game": 900066,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has 10 pips and covers ore, lumber and brick, the resources needed for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900066,
+"said": "23",
+"played": "23",
+"why": "Spot 23 gives 9 pips across brick, lumber and ore, which matches my plan for an expansion with a path to ore for cities."
+},
+{
+"style": "numbers",
+"game": 900067,
+"said": "10",
+"played": "9",
+"why": "Spot 10 has the top pip count (12) and touches grain, ore and lumber, so it gives a balanced start."
+},
+{
+"style": "numbers",
+"game": 900067,
+"said": "4",
+"played": "4",
+"why": "Spot 4 offers the highest pip count (6) plus brick and grain with a 2:1 grain harbour, which suits my grain and ore start."
+},
+{
+"style": "numbers",
+"game": 900068,
+"said": "32",
+"played": "41",
+"why": "Spot 32 has 10 pips and covers wool, brick and grain, so it gives the most production and resource variety."
+},
+{
+"style": "numbers",
+"game": 900068,
+"said": "32",
+"played": "32",
+"why": "Spot 32 has a 10-pip number and gives wool, brick and grain, which covers the resources I'm missing."
+},
+{
+"style": "numbers",
+"game": 900069,
+"said": "11",
+"played": "11",
+"why": "Spot 11 touches 10 pips across grain and lumber, the highest production on the board for an opening."
+},
+{
+"style": "numbers",
+"game": 900069,
+"said": "13",
+"played": "13",
+"why": "Spot 13 gives 8 pips across wool and two lumber hexes, which fits my lumber and wool plan."
+},
+{
+"style": "numbers",
+"game": 900070,
+"said": "35",
+"played": "35",
+"why": "Spot 35 has 10 total pips and covers ore, lumber and grain, so it gives the most production with the most resource variety."
+},
+{
+"style": "numbers",
+"game": 900070,
+"said": "12",
+"played": "12",
+"why": "Spot 12 has the highest pip count (9) and gives grain and brick, which fits my plan."
+},
+{
+"style": "numbers",
+"game": 900071,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has the most pips (10) and gives me wool, brick, and lumber, so my first settlement covers the resources I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900071,
+"said": "21",
+"played": "21",
+"why": "Spot 21 has 9 pips and adds ore and grain, which my first settlement (wool, brick, lumber) lacks."
+},
+{
+"style": "numbers",
+"game": 900072,
+"said": "35",
+"played": "38",
+"why": "Spot 35 combines 9 pips with three different resources (lumber, wool, ore), giving me flexible building options."
+},
+{
+"style": "numbers",
+"game": 900072,
+"said": "30",
+"played": "30",
+"why": "Spot 30 has the most pips (10) and gives lumber, wool and brick, which matches my plan to build roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900073,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has the highest pip count (12) and touches grain, wool and ore, so it gives strong production and a diverse hand."
+},
+{
+"style": "numbers",
+"game": 900073,
+"said": "14",
+"played": "20",
+"why": "Spot 14 offers the most pips (6) of the listed options, with grain and a 3:1 harbour, and I have no other settlements to grow from yet."
+},
+{
+"style": "numbers",
+"game": 900074,
+"said": "12",
+"played": "12",
+"why": "Spot 12 touches ore and two grain hexes with the highest total pips on the board, giving a strong city-building start."
+},
+{
+"style": "numbers",
+"game": 900074,
+"said": "14",
+"played": "14",
+"why": "Spot 14 has the most pips (7) plus grain, wool, and a 2:1 wool harbour, which fits a grain and ore economy."
+},
+{
+"style": "numbers",
+"game": 900075,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the most pips (12) and touches wool and brick, which gives strong production and resource coverage for an opening."
+},
+{
+"style": "numbers",
+"game": 900075,
+"said": "12",
+"played": "12",
+"why": "Spot 12 has 8 pips and brick, wool and lumber, which fills gaps in my economy and matches my plan."
+},
+{
+"style": "numbers",
+"game": 900076,
+"said": "13",
+"played": "13",
+"why": "Spot 13 has 11 pips and gives lumber, grain, and wool, a good mix for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900076,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 7 pips across lumber and 3:1 harbour access, and it matches my plan to expand toward spot 4."
+},
+{
+"style": "numbers",
+"game": 900077,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has 11 pips and covers brick, wool and grain, giving the most production with a balanced resource mix."
+},
+{
+"style": "numbers",
+"game": 900077,
+"said": "22",
+"played": "22",
+"why": "Spot 22 has the highest pip count (12) and adds ore and wool to my brick and grain."
+},
+{
+"style": "numbers",
+"game": 900078,
+"said": "42",
+"played": "42",
+"why": "Spot 42 has the most pips (13) and gives brick and wool, which pair well with the existing ore and grain spots."
+},
+{
+"style": "numbers",
+"game": 900078,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has 8 pips and gives lumber, grain and ore, which covers the resources I lack."
+},
+{
+"style": "numbers",
+"game": 900079,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 10 pips and covers grain, lumber, and brick, the resources that build roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900079,
+"said": "2",
+"played": "2",
+"why": "Spot 2 has 8 pips across grain and lumber, the highest production on the list and a good complement to my brick, grain and lumber."
+},
+{
+"style": "numbers",
+"game": 900080,
+"said": "41",
+"played": "41",
+"why": "Spot 41 touches three hexes totaling 12 pips across lumber, grain and brick, a strong, diversified opening."
+},
+{
+"style": "numbers",
+"game": 900080,
+"said": "21",
+"played": "21",
+"why": "Spot 21 has the most pips (9) and gives wool and brick, which I need for settlements and roads."
+},
+{
+"style": "numbers",
+"game": 900081,
+"said": "24",
+"played": "45",
+"why": "Spot 24 has the highest pip count (9) and gives wool and ore, which complement the lumber and grain already nearby."
+},
+{
+"style": "numbers",
+"game": 900082,
+"said": "11",
+"played": "10",
+"why": "Spot 11 has the most pips (10) and covers brick, lumber and ore, the resources needed for roads and cities."
+},
+{
+"style": "numbers",
+"game": 900082,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has the most pips on the list (11) and gives lumber, wool and grain near my first settlement, matching my plan."
+},
+{
+"style": "numbers",
+"game": 900083,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips (11) and sits on a strong mix of lumber and wool, so it gives the best early production."
+},
+{
+"style": "numbers",
+"game": 900083,
+"said": "14",
+"played": "14",
+"why": "Spot 14 offers wool and grain at 7 pips with an ore harbour, matching my plan. The move list looks like a placement log, so this is my best read of the options."
+},
+{
+"style": "numbers",
+"game": 900084,
+"said": "32",
+"played": "32",
+"why": "Spot 32 has the highest pip total (12) and touches lumber, lumber and grain, giving strong production with resource variety."
+},
+{
+"style": "numbers",
+"game": 900084,
+"said": "34",
+"played": "34",
+"why": "Spot 34 has the most pips on the list (9) and gives wool and grain, which I need for settlements and cities."
+},
+{
+"style": "numbers",
+"game": 900085,
+"said": "8",
+"played": "8",
+"why": "Spot 8 touches lumber and grain on high-probability numbers (8 pips total), a strong start for building roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900085,
+"said": "20",
+"played": "32",
+"why": "Spot 20 has 9 total pips and adds brick, which I lack, alongside my existing lumber and grain."
+},
+{
+"style": "numbers",
+"game": 900086,
+"said": "19",
+"played": "19",
+"why": "Spot 19 has the highest pip count (10) and gives wool and brick, which I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900086,
+"said": "28",
+"played": "28",
+"why": "Spot 28 gives ore and lumber, the two resources I lack, on an 8-pip hex with a 3:1 harbour."
+},
+{
+"style": "numbers",
+"game": 900087,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has 11 pips and gives wool, lumber and grain, the resources a balanced opening needs."
+},
+{
+"style": "numbers",
+"game": 900087,
+"said": "20",
+"played": "20",
+"why": "Spot 20 gives 6 pips plus brick, wool and grain, filling the brick gap that my first settlement lacks."
+},
+{
+"style": "numbers",
+"game": 900088,
+"said": "24",
+"played": "24",
+"why": "Spot 24 touches grain, brick and wool with 10 pips, giving me the most resource variety among the high-pip options."
+},
+{
+"style": "numbers",
+"game": 900088,
+"said": "13",
+"played": "13",
+"why": "Spot 13 touches 10 pips across ore, lumber and grain, filling resources my current settlement lacks."
+},
+{
+"style": "numbers",
+"game": 900089,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has 8 pips, a 3:1 harbour, and wool and grain, which covers the settlement and city costs."
+},
+{
+"style": "numbers",
+"game": 900089,
+"said": "10",
+"played": "14",
+"why": "Spot 10 gives 8 pips and touches wool, brick and lumber, covering the resources I need for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900090,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the most pips (12) and covers brick, grain and wool, which is a solid start for settling and building."
+},
+{
+"style": "numbers",
+"game": 900090,
+"said": "23",
+"played": "23",
+"why": "Spot 23 adds lumber and ore, which I lack, alongside my brick, grain and wool, for 5 pips."
+},
+{
+"style": "numbers",
+"game": 900091,
+"said": "21",
+"played": "21",
+"why": "Spot 21 has 12 total pips across ore and brick hexes, giving strong production and resource diversity for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900091,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has the most pips (9) and gives grain, brick and wool, covering resources I lack."
+},
+{
+"style": "numbers",
+"game": 900092,
+"said": "18",
+"played": "18",
+"why": "Spot 18 has 11 pips and gives brick, lumber, and wool, the core resources for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900092,
+"said": "28",
+"played": "49",
+"why": "Spot 28 adds 8-pip lumber and wool plus a 2:1 grain harbour, which helps with the grain and ore I'm short of."
+},
+{
+"style": "numbers",
+"game": 900093,
+"said": "44",
+"played": "44",
+"why": "Spot 44 has the joint-highest pip count (13) and gives wool, brick and lumber, three resources I can use for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900093,
+"said": "8",
+"played": "8",
+"why": "Spot 8 has 6 pips and covers ore and grain, the resources I need for cities and development cards."
+},
+{
+"style": "numbers",
+"game": 900094,
+"said": "20",
+"played": "20",
+"why": "Spot 20 has 10 pips and brick, ore, and lumber, a balanced mix that covers the resources roads and settlements need."
+},
+{
+"style": "numbers",
+"game": 900095,
+"said": "22",
+"played": "22",
+"why": "Spot 22 touches 8, 9 and 10 pips for 12 total, the highest production on the board, with lumber and wool to build roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900096,
+"said": "10",
+"played": "10",
+"why": "Spot 10 has the highest pip total (12) and gives brick, lumber, and ore, so it's the strongest and most balanced opening."
+},
+{
+"style": "numbers",
+"game": 900096,
+"said": "41",
+"played": "41",
+"why": "Spot 41 gives 7 pips on wool and grain, which fills the resource gap my first settlement left."
+},
+{
+"style": "numbers",
+"game": 900097,
+"said": "11",
+"played": "11",
+"why": "Spot 11 has the most pips (12) and gives brick, wool, and lumber, the resources needed for roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900097,
+"said": "4",
+"played": "4",
+"why": "Spot 4 gives 8 pips on grain and brick with a 3:1 harbour, matching my plan to build toward grain."
+},
+{
+"style": "numbers",
+"game": 900098,
+"said": "18",
+"played": "18",
+"why": "Spot 18 gives 9 pips across wool, brick and grain, covering three resources in the opening."
+},
+{
+"style": "numbers",
+"game": 900098,
+"said": "4",
+"played": "4",
+"why": "Spot 4 has the most pips (5) on the list and gives lumber and wool, plus a 3:1 harbour."
+},
+{
+"style": "numbers",
+"game": 900099,
+"said": "9",
+"played": "9",
+"why": "Spot 9 has the most pips (12) and gives brick, grain and wool, a balanced start."
+},
+{
+"style": "numbers",
+"game": 900099,
+"said": "31",
+"played": "31",
+"why": "Spot 31 has 9 pips and gives grain, lumber and wool, filling my missing lumber while keeping my brick-grain-wool base."
+},
+{
+"style": "numbers",
+"game": 900100,
+"said": "12",
+"played": "12",
+"why": "Spot 12 has 10 pips and gives brick, lumber and grain, the three resources I need for early roads and settlements."
+},
+{
+"style": "numbers",
+"game": 900100,
+"said": "2",
+"played": "2",
+"why": "Spot 2 gives 6 pips and adds ore to my brick and grain, covering the resources I need for cities and roads."
+}
+]

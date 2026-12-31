@@ -20,7 +20,9 @@ x = await post({ seed, token, moves: pack(other) }); want('one changed move of a
 const t = Date.now(); x = await post({ seed, token, moves: pack(actions), hints: 2 }); want(`the real game, ${Date.now() - t} ms`, x.status === 200 && (x.body.checked ?? 0) > 50, x)
 const id = x.body.id
 x = await post({ seed, token, moves: pack(actions) }); want('the same game twice', x.status === 200 && x.body.already === true && x.body.id === id, x)
+x = await post({ seed, token, moves: '0000' }); want('junk on a used seed', x.status === 409, x)
 const g = (await (await fetch(`${origin}/api/games/${id}`)).json()) as { moves: string; hints: number }; want('it can be read again', g.moves === pack(actions) && g.hints === 2, { id })
 want('an unknown game', (await fetch(`${origin}/api/games/99999999`)).status === 404, 404)
 want('it is in the lines', (await (await fetch(`${origin}/api/games.jsonl`)).text()).includes(seed), id)
+console.log('added game', id)
 process.exit(bad ? 1 : 0)

@@ -61,10 +61,10 @@ export class Claude implements Player {
     let trouble = ''
     for (let go = 0; go < 3; go++) {
       const prompt = [
-        position(v),
+        position(v, d.news),
         this.plan && `Your plan so far: ${this.plan}`,
         discard ? `A 7 was rolled. Discard exactly ${due} cards.` : `Your moves:\n${l.map((a, i) => `${STYLE === 'numbers' ? `${i + 1}.` : `${key(v, a)}:`} ${option(v, a)}`).join('\n')}`,
-        mayOffer && `You may offer a trade to the table (${2 - this.offers} left this turn).`,
+        free && (mayOffer ? `You may offer a trade to the table (${2 - this.offers} left this turn).` : 'You cannot offer another trade this turn.'),
         trouble,
       ].filter(Boolean).join('\n\n')
       const reply = await this.ask(prompt)

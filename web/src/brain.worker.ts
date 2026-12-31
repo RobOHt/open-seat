@@ -11,6 +11,8 @@ export interface Thought { seat: number; action: number; value: number; top: { a
 export interface Moment extends Thought { at: number; played: number; pPlayed: number; choices: number }
 
 let e: Engine
+/** What the model thought in the live game's current position. Each position is thought about once, as in Good Settler's own play. */
+let now: Thought | null = null
 const post = (m: unknown) => (self as unknown as Worker).postMessage(m)
 
 async function get(url: string, total: number, on: (part: number) => void) {
@@ -46,12 +48,12 @@ self.onmessage = async ({ data: m }: MessageEvent<Ask>) => {
     }
     if (m.kind === 'game') {
       // The memory of each seat is part of the game, so a resumed game is thought through again.
-      e.reset(m.seed)
+      e.reset(m.seed); now = null
       for (const a of m.actions) { e.think(true); e.step(a) }
       return post({ id: m.id, ok: true })
     }
-    if (m.kind === 'step') { e.step(m.action); return post({ id: m.id, ok: true }) }
-    if (m.kind === 'think') { const t = thought(0, m.limits); return post({ id: m.id, ok: { ...t, top: t.top.slice(0, 4) } }) }
+    if (m.kind === 'step') { if (!now) e.think(true); e.step(m.action); now = null; return post({ id: m.id, ok: true }) }
+    if (m.kind === 'think') { const t = (now ??= thought(0, m.limits)); return post({ id: m.id, ok: { ...t, top: t.top.slice(0, 4) } }) }
     e.reset(m.seed, 1)
     const out: Moment[] = []
     m.actions.forEach((a, at) => {

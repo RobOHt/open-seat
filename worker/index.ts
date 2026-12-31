@@ -66,7 +66,7 @@ async function add(request: Request, env: Env): Promise<Response> {
   const hints = Number.isInteger(b.hints) && (b.hints as number) >= 0 ? Math.min(b.hints as number, 9999) : 0
   const book = env.BOOK.get(env.BOOK.idFromName('book'))
   const known = await book.find(b.seed)
-  if (known) return json({ id: String(known), checked: 0, already: true })
+  if (known) return (await book.get(known))?.moves === b.moves ? json({ id: String(known), checked: 0, already: true }) : problem('Another game from this seed is already on the board.', 409)
   const { success } = await env.LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'none' })
   if (!success) return problem('That was a lot of games in a minute. Give it a moment.', 429)
   let actions: number[]

@@ -100,7 +100,7 @@ export function Replay({ route, who }: { route: Source; who: string }) {
             <h2>{film.won === 0 ? `${who} won in ${film.turns.at(-1)} turns` : `${NAMES[film.won] ?? 'Nobody'} won, ${who === 'You' ? 'you' : who} had ${film.vp[0]} points`}</h2>
             {moments ? <>
               <Chart moments={moments} turns={film.turns} at={at} seek={seek} who={who} />
-              <p>{who === 'You' ? 'You' : who} and Good Settler agreed on {agreed} of {decisions} choices. {odd.length ? 'They differed most here.' : ''}</p>
+              <p>{who === 'You' ? 'You' : who} and Good Settler agreed on {agreed} of {decisions} choices, counting any two trade offers as the same. {odd.length ? 'They differed most here.' : ''}</p>
               <ol className="odd">{odd.map((m) => <Odd key={m.at} m={m} film={film} seek={seek} engine={e.current!} />)}</ol>
             </> : part === null ? <><p>Good Settler can score every position of this game from each chair.</p><button className="main" onClick={() => void score()}>Score this game</button>{loaded < 1 && <span className="note"> Loads the model, 18 MB.</span>}</>
               : <p className="load"><span style={{ width: `${part * 100}%` }} />{part < 0.5 && loaded < 1 ? 'Loading the model' : 'Scoring every move'}</p>}

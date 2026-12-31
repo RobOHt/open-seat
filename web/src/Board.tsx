@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { EDGE_NODES, HEX_XY, NODE_XY, PORT_NODES } from '../../lib/topology.ts'
-import { RES, type View } from '../../lib/view.ts'
+import { RES, spot, way, type View } from '../../lib/view.ts'
 
 export const SEATS = [
   { name: 'You', fill: '#e2452f', edge: '#7d1a0e' },
@@ -78,9 +78,9 @@ export function Board({ v, pick, last, label }: { v: View; pick?: Pick; last?: {
       {pick?.hexes?.map((h) => <g key={h} transform={`translate(${at(HEX_XY[h]!)})`} className="spot" {...tap('hex', h, `Robber to ${v.board.number[h] || 'desert'} ${RES[v.board.resource[h]!] ?? ''}`)}><polygon points={hexPath(S * 0.86)} className="area" /></g>)}
       {pick?.edges?.map((e) => {
         const [ax, ay] = at(NODE_XY[EDGE_NODES[e]![0]]!), [bx, by] = at(NODE_XY[EDGE_NODES[e]![1]]!)
-        return <g key={e} className="spot" {...tap('edge', e, `Road ${e}`)}><circle cx={(ax + bx) / 2} cy={(ay + by) / 2} r="19" className="hit" /><path d={`M${ax + (bx - ax) * 0.24} ${ay + (by - ay) * 0.24}L${bx - (bx - ax) * 0.24} ${by - (by - ay) * 0.24}`} className="way" /></g>
+        return <g key={e} className="spot" {...tap('edge', e, way(v, e).replace(/^r/, 'R'))}><circle cx={(ax + bx) / 2} cy={(ay + by) / 2} r="19" className="hit" /><path d={`M${ax + (bx - ax) * 0.24} ${ay + (by - ay) * 0.24}L${bx - (bx - ax) * 0.24} ${by - (by - ay) * 0.24}`} className="way" /></g>
       })}
-      {pick?.nodes?.map((n) => <g key={n} className="spot" transform={`translate(${at(NODE_XY[n]!)})`} {...tap('node', n, `${pick.city ? 'City' : 'Settlement'} at ${n}`)}><circle r="20" className="hit" /><circle r={pick.city ? 17 : 9} className="dot" /></g>)}
+      {pick?.nodes?.map((n) => <g key={n} className="spot" transform={`translate(${at(NODE_XY[n]!)})`} {...tap('node', n, `${pick.city ? 'City' : 'Settlement'} at ${spot(v, n)}`)}><circle r="20" className="hit" /><circle r={pick.city ? 17 : 9} className="dot" /></g>)}
     </svg>
   )
 }

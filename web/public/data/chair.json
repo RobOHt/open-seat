@@ -2,35 +2,35 @@
  {
   "id": "good-settler",
   "name": "Good Settler itself",
-  "note": "Four copies of the same model, so this shows how even the chair is.",
+  "note": "Four copies of the same model, so this shows if the chair is fair.",
   "games": 400,
-  "wins": 95,
-  "low": 0.19841684319432581,
-  "high": 0.2815772931205065,
-  "vp": 7.3625,
-  "turns": 65.0875
+  "wins": 106,
+  "low": 0.22413301235879635,
+  "high": 0.31033792872305355,
+  "vp": 7.45,
+  "turns": 66.0725
  },
  {
   "id": "opus",
   "name": "Claude Opus 5.6",
   "note": "Reads the position as text and picks from named moves.",
   "games": 20,
-  "wins": 2,
-  "low": 0.027865893984153206,
-  "high": 0.30103820641179335,
-  "vp": 7.1,
-  "turns": 67.9
+  "wins": 1,
+  "low": 0.008881219432873136,
+  "high": 0.23613589351256675,
+  "vp": 7,
+  "turns": 66.35
  },
  {
   "id": "sonnet",
   "name": "Claude Sonnet 5.6",
   "note": "The same harness.",
   "games": 20,
-  "wins": 0,
-  "low": 0,
-  "high": 0.16113012549493322,
-  "vp": 6.4,
-  "turns": 69.65
+  "wins": 1,
+  "low": 0.008881219432873136,
+  "high": 0.23613589351256675,
+  "vp": 6.15,
+  "turns": 72.1
  },
  {
   "id": "haiku",
@@ -40,19 +40,19 @@
   "wins": 0,
   "low": 0,
   "high": 0.03699480747600191,
-  "vp": 4.69,
-  "turns": 63.41
+  "vp": 4.4,
+  "turns": 63.99
  },
  {
   "id": "haiku-numbers",
   "name": "Claude Haiku 5.5, first harness",
   "note": "The same prompts, but moves are picked by number.",
   "games": 100,
-  "wins": 2,
-  "low": 0.005501852234968185,
-  "high": 0.07001316294199365,
-  "vp": 4.2,
-  "turns": 62.94
+  "wins": 0,
+  "low": 0,
+  "high": 0.03699480747600191,
+  "vp": 4.21,
+  "turns": 63.9
  },
  {
   "id": "alphabeta",
@@ -62,8 +62,8 @@
   "wins": 4,
   "low": 0.007804300176394188,
   "high": 0.050287865505193874,
-  "vp": 4.7,
-  "turns": 63.605
+  "vp": 4.64,
+  "turns": 64.285
  },
  {
   "id": "greedy",
@@ -74,7 +74,7 @@
   "low": 0.0008831459893662054,
   "high": 0.02777439986977148,
   "vp": 4.07,
-  "turns": 64.545
+  "turns": 65.545
  },
  {
   "id": "random",
@@ -85,6 +85,6 @@
   "low": 0,
   "high": 0.018846005918320894,
   "vp": 2.3,
-  "turns": 59.795
+  "turns": 60.795
  }
 ]

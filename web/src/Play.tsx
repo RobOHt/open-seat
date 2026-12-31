@@ -38,6 +38,10 @@ export function Players({ v, faceUp }: { v: View; faceUp?: boolean }) {
 
 const Cost = ({ of }: { of: number[] }) => <span className="cost">{of.flatMap((c, r) => Array.from({ length: c }, (_, i) => <i key={`${r}${i}`} style={{ background: TILE[r] }} title={RES[r]} />))}</span>
 
+let keys = false
+addEventListener('keydown', () => { keys = true }, true)
+addEventListener('pointerdown', () => { keys = false }, true)
+
 export function Play() {
   const g = useGame()
   const [mode, setMode] = useState<Mode>(null)
@@ -46,6 +50,9 @@ export function Play() {
   const moves = g.game?.actions.length ?? 0
   useEffect(() => { setMode(null); setHint(false); setDrop(none()) }, [moves])
   useEffect(() => { setGive(none()); setWant(none()) }, [g.game?.v.turn, g.game?.v.dice, g.game?.v.players[0]!.cards])
+
+  // After a move with the keyboard, the next choice gets the focus.
+  useEffect(() => { if (document.activeElement === document.body && keys) document.querySelector<HTMLElement>('.stage .spot, .side .moves .main:enabled')?.focus({ preventScroll: true }) }, [moves, g.game?.v.actor, mode])
 
   const v = g.game?.v, legal = g.game?.legal
   const mine = !!v && v.actor === 0 && !v.over
@@ -163,8 +170,8 @@ function End({ g }: { g: ReturnType<typeof useGame> }) {
     setState('busy')
     try {
       const r = await fetch('/api/games', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ seed: game.seed, token: game.token, moves: pack(game.actions), hints: game.hints }) })
-      const b = (await r.json()) as { id?: string; checked?: number; problem?: string }
-      setState(r.ok ? { text: `Checked and added. The server played it again, and all ${b.checked} moves of the other three are Good Settler's own.`, id: b.id } : { text: b.problem ?? 'The server did not take it.' })
+      const b = (await r.json()) as { id?: string; checked?: number; problem?: string; already?: boolean }
+      setState(r.ok && b.already ? { text: 'This game is already on the board.', id: b.id } : r.ok ? { text: `Checked and added. The server played it again, and all ${b.checked} moves of the other three are Good Settler's own.`, id: b.id } : { text: b.problem ?? 'The server did not take it.' })
     } catch { setState({ text: 'The server could not be reached. The game is still here, so try again.' }) }
   }
   return (

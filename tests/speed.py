@@ -1,7 +1,7 @@
 import hashlib, sys, time, struct, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from native import Seat
-v, rules, first, games = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+v, rules, first, games = (sys.argv[1:] + ['fixed', 'online', '0', '3'][len(sys.argv) - 1:])[:4]; first, games = int(first), int(games)
 s = Seat(v); h = hashlib.sha256(); n = 0; t = time.time()
 for g in range(first, first + games):
     s.reset(g)

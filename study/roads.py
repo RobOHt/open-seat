@@ -4,7 +4,7 @@ At every move the released state is handed to the patched engine, and the two an
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests"))
+os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"), exist_ok=True); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests"))
 
 def run(job):
     from native import Seat
@@ -34,7 +34,7 @@ def run(job):
 if __name__ == "__main__":
     N, rules = int(sys.argv[1]), sys.argv[2]; W = 10; t = time.time(); size = 10
     with ProcessPoolExecutor(W) as ex: R = sum(ex.map(run, [(i, size, rules == "online") for i in range(0, N, size)]), [])
-    json.dump(R, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", f"roads-{rules}.json"), "w"))
+    json.dump(R, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", f"roads-{rules}.json"), "w"))
     c = lambda f: sum(bool(r[f]) for r in R)
     print(f"{rules}: {len(R)} games, {sum(r['moves'] for r in R)} moves, {time.time()-t:.0f}s. Offered a road through an opponent in {c('offered')} games, built one in {c('built')}, "
           f"road length off in {c('length')}, title different in {c('title')}")
