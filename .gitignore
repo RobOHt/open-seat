@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.zig
+.wrangler/
+.dev.vars
+__pycache__/
+.DS_Store
+/engine/build/
+/weights/model.safetensors
+/study/out/
+*.tsbuildinfo
+/web/public/engine/good-settler.safetensors
+/study/games/

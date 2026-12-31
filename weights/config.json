@@ -1,0 +1,18 @@
+{
+  "architecture": "good-settler-board-transformer",
+  "obs_size": 1084,
+  "feature_dim": 63,
+  "input_dim": 1147,
+  "feature_schema": "structural-obs/v2",
+  "feature_schema_hash": "86f949f482b20828a65953aa25d26efdc372a06da63410661dffdb36239893e5",
+  "n_actions": 286,
+  "d_model": 192,
+  "n_layers": 4,
+  "n_heads": 6,
+  "mlp_ratio": 4,
+  "gru_hidden": 256,
+  "value_hidden": 256,
+  "edge_tokens": false,
+  "bounded_entity_scores": true,
+  "n_parameters": 4558735
+}

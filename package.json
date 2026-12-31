@@ -1,0 +1,26 @@
+{
+  "name": "open-seat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One chair against three Good Settlers, in the browser. People, language models and classic bots play for it, and every game is replayed and checked.",
+  "scripts": {
+    "dev": "vite --port 5251",
+    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && vite build",
+    "test": "vitest run",
+    "engine": "engine/build.sh"
+  },
+  "dependencies": { "@fontsource-variable/gabarito": "^5.2.0", "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^6.0.0",
+    "playwright-core": "1.67.0-alpha-2026-12-17",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}
